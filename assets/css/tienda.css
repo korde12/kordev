@@ -34,17 +34,14 @@
 .producto:hover{ border-color:var(--accent); transform:translateY(-3px); }
 
 .producto__cover{
-  background:#000;
-  display:flex;
-  justify-content:center;
-  padding:20px 20px 0;
+  aspect-ratio:210/297;
+  overflow:hidden;
 }
 .producto__cover img{
   width:100%;
-  max-width:220px;
-  height:auto;
-  border-radius:6px;
-  box-shadow:0 20px 40px -14px rgba(0,0,0,.6);
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
 .producto__info{ padding:22px 24px 26px; display:flex; flex-direction:column; flex:1; }
