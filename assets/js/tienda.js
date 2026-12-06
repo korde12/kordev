@@ -1,5 +1,5 @@
 (() => {
-  const API = 'https://tienda-kordev.corderojuradomarco.workers.dev/api/crear-sesion'
+  const API = '/api/crear-sesion'
 
   document.querySelectorAll('.producto__btn').forEach(btn => {
     btn.addEventListener('click', async () => {

@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/crear-sesion",
+      "destination": "https://tienda-kordev.corderojuradomarco.workers.dev/api/crear-sesion"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
