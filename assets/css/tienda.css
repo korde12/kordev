@@ -16,6 +16,7 @@
 }
 
 .tienda-grid{ padding:20px 0 60px; }
+.tienda-grid .container{ max-width:min(1600px, 94vw); }
 .tienda-grid__inner{
   display:grid;
   grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
