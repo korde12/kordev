@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebooks | Aprende el método kordev — kordev</title>
+<meta name="description" content="Tres ebooks con cómo trabajo de verdad: configurar Claude Code, diseñar webs y construir un CRM de llamadas. Descarga inmediata en PDF.">
+<meta name="theme-color" content="#05050d">
+<meta name="author" content="Marco Cordero">
+<link rel="canonical" href="https://www.kordev.es/tienda">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="kordev">
+<meta property="og:url" content="https://www.kordev.es/tienda">
+<meta property="og:title" content="Ebooks kordev | Aprende el método kordev">
+<meta property="og:description" content="Tres ebooks: Claude Code como kordev, Diseñar webs con el método kordev y Construye tu propio CRM de llamadas.">
+<meta property="og:image" content="https://www.kordev.es/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261121a">
+<link rel="stylesheet" href="assets/css/tienda.css?v=20261206a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="marcaKordev" viewBox="0 0 128 114">
+    <g fill="none" stroke="currentColor">
+      <path stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="4" d="M34 6.5H94A14.5 14.5 0 0 1 108.5 21V38C108.5 48 114 49 120 57C114 65 108.5 66 108.5 76V93A14.5 14.5 0 0 1 94 107.5H34A14.5 14.5 0 0 1 19.5 93V76C19.5 66 14 65 8 57C14 49 19.5 48 19.5 38V21A14.5 14.5 0 0 1 34 6.5Z"/>
+      <path stroke-width="15" stroke-linejoin="round" stroke-linecap="butt" d="M68 21.5C80 29 80 47 51 56.5C80 66 80 84 69 92.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__mark"><use href="#marcaKordev"/></svg>
+  <span class="loader__count" id="loaderCount">0</span>
+  <span class="loader__label">Cargando kordev</span>
+</div>
+
+<canvas class="nebula" id="nebula" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="logo" aria-label="kordev, ir al inicio">
+      <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
+      <span class="logo__word">kordev</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="/#trabajo">Trabajo</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a href="/tienda" class="is-active">Ebooks</a>
+      <a href="/#contacto">Contacto</a>
+      <a href="#" id="navWaLink" target="_blank" rel="noopener" class="btn btn--sm btn--primary nav__cta">Escríbeme</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="tienda-hero">
+  <div class="container">
+    <p class="eyebrow">// tienda</p>
+    <h1 class="tienda-hero__title">Lo que sé, en tres PDF.</h1>
+    <p class="tienda-hero__text">
+      No son apuntes genéricos de IA: cada ebook sale de un proyecto real que tengo
+      en producción — mi propio Claude Code, mis webs de clientes, mi propio CRM.
+      Descarga inmediata por email al pagar.
+    </p>
+  </div>
+</section>
+
+<section class="tienda-grid">
+  <div class="container tienda-grid__inner">
+
+    <article class="producto" data-ebook="claude-code">
+      <div class="producto__cover">
+        <img src="assets/img/ebooks/claude-code.webp" alt="Portada del ebook Claude Code como kordev" loading="lazy" width="640" height="905">
+      </div>
+      <div class="producto__info">
+        <p class="eyebrow">// libro 01 — configuración</p>
+        <h2>Claude Code como kordev</h2>
+        <p class="producto__resumen">Monta tu Claude Code exactamente como lo tengo yo en producción: settings.json, tu primer mod paso a paso, skills, memoria entre sesiones y un CLAUDE.md que de verdad se usa.</p>
+        <div class="producto__footer">
+          <span class="producto__precio">9&nbsp;€</span>
+          <button class="btn btn--primary producto__btn" data-ebook="claude-code">Comprar ebook</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="producto" data-ebook="diseno-web">
+      <div class="producto__cover">
+        <img src="assets/img/ebooks/diseno-web.webp" alt="Portada del ebook Diseñar webs con el método kordev" loading="lazy" width="640" height="905">
+      </div>
+      <div class="producto__info">
+        <p class="eyebrow">// libro 02 — diseño</p>
+        <h2>Diseñar webs con el método kordev</h2>
+        <p class="producto__resumen">Del brief al sitio publicado, con casos reales: Wall Burger, Tapisol y mi propio CRM. Qué skills de diseño uso y cuándo, y los cinco errores de IA que más veo en diseño.</p>
+        <div class="producto__footer">
+          <span class="producto__precio">12&nbsp;€</span>
+          <button class="btn btn--primary producto__btn" data-ebook="diseno-web">Comprar ebook</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="producto" data-ebook="crm">
+      <div class="producto__cover">
+        <img src="assets/img/ebooks/crm.webp" alt="Portada del ebook Construye tu propio CRM de llamadas" loading="lazy" width="640" height="905">
+      </div>
+      <div class="producto__info">
+        <p class="eyebrow">// libro 03 — arquitectura</p>
+        <h2>Construye tu propio CRM de llamadas</h2>
+        <p class="producto__resumen">La arquitectura completa de mi CRM de captación: descubrimiento con Google Places, puntuación de oportunidad, pipeline, despliegue en Cloudflare y cómo lo mantengo a coste cero.</p>
+        <div class="producto__footer">
+          <span class="producto__precio">15&nbsp;€</span>
+          <button class="btn btn--primary producto__btn" data-ebook="crm">Comprar ebook</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="tienda-nota container">
+  <p>Pago seguro con Stripe. El PDF llega a tu email en cuanto se confirma el cobro — revisa spam si tarda más de un par de minutos.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="/" class="logo" aria-label="kordev, ir al inicio">
+      <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
+      <span class="logo__word">kordev</span>
+    </a>
+    <p class="footer__text">Desarrollo web a medida en Lebrija · Sevilla</p>
+    <p class="footer__copy">© <span id="year">2026</span> Marco Cordero <span class="footer__sign">// diseñado y programado, sin plantillas</span></p>
+  </div>
+</footer>
+
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.15c-.24.68-1.42 1.31-1.95 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.74-2.12 1-2.41c.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.24.57.81 1.98.88 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.69-.81.88-1.09.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<script src="assets/js/main.js?v=20261121a"></script>
+<script src="assets/js/tienda.js?v=20261206a"></script>
+</body>
+</html>

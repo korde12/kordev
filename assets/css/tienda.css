@@ -1,0 +1,88 @@
+.tienda-hero{ padding:140px 0 48px; text-align:center; }
+.tienda-hero__title{
+  font-family:var(--display);
+  font-size:clamp(32px, 5vw, 56px);
+  font-weight:800;
+  line-height:1.05;
+  margin:14px 0 18px;
+  color:var(--text);
+}
+.tienda-hero__text{
+  max-width:560px;
+  margin:0 auto;
+  color:var(--text-dim);
+  font-size:16px;
+  line-height:1.6;
+}
+
+.tienda-grid{ padding:20px 0 60px; }
+.tienda-grid__inner{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:28px;
+}
+
+.producto{
+  background:var(--bg-alt);
+  border:1px solid rgba(241,239,247,.08);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.producto:hover{ border-color:var(--accent); transform:translateY(-3px); }
+
+.producto__cover{
+  background:#000;
+  display:flex;
+  justify-content:center;
+  padding:20px 20px 0;
+}
+.producto__cover img{
+  width:100%;
+  max-width:220px;
+  height:auto;
+  border-radius:6px;
+  box-shadow:0 20px 40px -14px rgba(0,0,0,.6);
+}
+
+.producto__info{ padding:22px 24px 26px; display:flex; flex-direction:column; flex:1; }
+.producto__info .eyebrow{ margin-bottom:8px; font-size:11px; }
+.producto__info h2{
+  font-family:var(--display);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.25;
+  margin:0 0 10px;
+  color:var(--text);
+}
+.producto__resumen{
+  color:var(--text-dim);
+  font-size:14px;
+  line-height:1.55;
+  margin:0 0 20px;
+  flex:1;
+}
+
+.producto__footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:16px;
+  border-top:1px solid rgba(241,239,247,.08);
+}
+.producto__precio{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:22px;
+  color:var(--accent);
+}
+.producto__btn{ cursor:pointer; border:0; font-family:inherit; }
+.producto__btn:disabled{ opacity:.6; cursor:wait; }
+
+.tienda-nota{ text-align:center; padding-bottom:70px; }
+.tienda-nota p{ color:var(--text-faint); font-size:13px; font-family:var(--mono); }
+
+.nav__links a.is-active{ color:var(--accent); }
