@@ -1,6 +1,6 @@
 ---
 name: kordev
-description: Portal de entrada a una conferencia de diseño en órbita — nebulosa animada, titulares monumentales, portafolio de un desarrollador freelance.
+description: Portal de entrada a una conferencia de diseño en órbita — cintas de luz animadas, titulares monumentales, portafolio de un desarrollador freelance.
 colors:
   bg: "#05050d"
   bg-alt: "#090a16"
@@ -89,19 +89,19 @@ components:
 
 **Creative North Star: "El portal de la conferencia en órbita"**
 
-kordev no se presenta como una web de plantilla con un par de acentos de color: se presenta como el punto de entrada a una conferencia de diseño que ocurre en el espacio, donde una nebulosa respira despacio detrás de titulares monumentales en mayúsculas. El visitante entra por un contador de carga que cuenta hasta 100, como si estuviera accediendo a una sala, y aterriza en un primer viewport dominado por el titular y el color en movimiento. El resto del sistema — servicios como "sesiones" de programa, el proceso como protocolo de lanzamiento, los proyectos como demos en directo — mantiene ese mismo registro: preciso, confiado, sin plantillas genéricas de icono+texto.
+kordev no se presenta como una web de plantilla con un par de acentos de color: se presenta como el punto de entrada a una conferencia de diseño que ocurre en el espacio, donde haces de luz barren despacio la parte baja de la pantalla detrás de titulares monumentales en mayúsculas. El visitante entra por un contador de carga que cuenta hasta 100, como si estuviera accediendo a una sala, y aterriza en un primer viewport dominado por el titular y el color en movimiento. El resto del sistema — servicios como "sesiones" de programa, el proceso como protocolo de lanzamiento, los proyectos como demos en directo — mantiene ese mismo registro: preciso, confiado, sin plantillas genéricas de icono+texto.
 
 Rechazado explícitamente: el tema oscuro con acento neón único y bordes con resplandor plano (dirección anterior de la web), las tarjetas de icono+título+texto del mismo tamaño, y cualquier hero genérico de título+párrafo+dos botones sin una demostración real detrás.
 
 **Key Characteristics:**
-- Fondo de nebulosa animada en canvas (violeta, verde, azul) que se mueve muy despacio detrás de toda la página.
+- Fondo de cintas de luz en canvas WebGL: hebras finas en el verde de marca que fluyen y se desplazan con el scroll, por detrás de toda la página.
 - Titulares en Unbounded, mayúsculas, a escala de cartel.
 - Contador de carga 0→100 antes de revelar la página.
 - Componentes reales (proyecto.js, mockups de navegador/móvil) como prueba, no decoración.
 
 ## Colors
 
-Casi negro azulado como base, con tres acentos saturados (verde terminal, azul eléctrico, violeta) que solo aparecen en la nebulosa, en llamadas a la acción y en detalles de código — nunca los tres a la vez en un mismo componente.
+Casi negro azulado como base, con tres acentos saturados (verde terminal, azul eléctrico, violeta) que solo aparecen en el fondo, en llamadas a la acción y en detalles de código — nunca los tres a la vez en un mismo componente.
 
 ### Primary
 - **Verde terminal** (`#2ef58f`): color de acción — botones primarios, badge de disponibilidad, salida `> listo` de proyecto.js, hover de tarjetas.
@@ -110,7 +110,7 @@ Casi negro azulado como base, con tres acentos saturados (verde terminal, azul e
 - **Azul eléctrico** (`#6ea8ff`): segundo acento — enlaces de código, iconos de contacto, foco de campos de formulario, sello 02 de la línea de tiempo.
 
 ### Tertiary
-- **Violeta órbita** (`#b98bff`): tercer acento, más contenido — palabras clave de proyecto.js, detalle de nebulosa; nunca en botones.
+- **Violeta órbita** (`#b98bff`): tercer acento, más contenido — palabras clave de la ventana de código, halo ambiental del fondo; nunca en botones.
 
 ### Neutral
 - **Índigo casi negro** (`#05050d`): fondo base de toda la página.
@@ -121,7 +121,12 @@ Casi negro azulado como base, con tres acentos saturados (verde terminal, azul e
 - **Texto atenuado** (`#a6a5bf`) / **Texto tenue** (`#8584a3`, mínimo AA 4.5:1 sobre las ventanas `#161829`): cuerpo secundario y metadatos.
 
 ### Named Rules
-**The One Nebula Rule.** El degradado de tres colores completo solo vive en el canvas de fondo. En componentes de UI, cada superficie usa como máximo un acento saturado a la vez.
+**Tintes internos del fondo.** El shader de las cintas usa tres valores que no son
+colores de interfaz y no deben aparecer en ningún componente: `#18664a` (estela verde
+apagada), `#2a2560` (halo azul-violeta ambiental) y `#eafff4` (núcleo caliente, blanco con
+un punto de verde). Viven solo dentro de `fondoCintas()` en `assets/js/main.js`.
+
+**The One Nebula Rule.** La mezcla de varios acentos solo vive en el canvas de fondo. En componentes de UI, cada superficie usa como máximo un acento saturado a la vez.
 
 ### Sub-paletas con contexto propio
 Tres familias de color viven fuera de la paleta principal a propósito, porque responden a una convención distinta a la del sitio:
@@ -234,16 +239,34 @@ logos.
 ### Mockups de navegador y móvil
 Ventanas "objeto" que enmarcan las capturas de proyectos reales. El mockup de móvil usa `device-bezel` como color de marco y fondo, un tono propio pensado para leerse como carcasa física, no como superficie de la interfaz.
 
-### Nebulosa de fondo (componente de firma)
-Canvas fijo a pantalla completa detrás de todo el contenido, con cuatro manchas radiales (violeta, verde, azul, violeta claro) que se desplazan lentamente mediante funciones seno/coseno. Sirve de fondo ambiental para toda la página, no solo el hero.
+### Cintas de luz de fondo (componente de firma)
+Sustituye a la nebulosa de manchas radiales el 13 dic 2026. Canvas fijo a pantalla
+completa (`.fondo` / `#fondo`) detrás de todo el contenido, pintado por un fragment
+shader de WebGL: un haz de hebras finas en el verde de marca que salen en abanico de un
+foco brillante, ondulan solas y se desplazan por la pantalla según el scroll (con
+interpolación suave, no a saltos). Lleva un halo azul-violeta muy tenue que conserva el
+ambiente de la nebulosa anterior, y grano fino para que los degradados oscuros no hagan
+bandas.
+
+**Se queda abajo, a propósito.** El haz se atenuúa en la franja superior del viewport en
+todo momento, y además se aparta de la columna izquierda mientras se ve el hero. No es un
+capricho de composición: es una web con texto por todas partes y, sin esa contención, las
+hebras cruzan los párrafos y los dejan ilegibles. Al tocar el fondo, comprobar siempre la
+legibilidad del cuerpo de texto, no solo que "se vea bonito".
+
+**Coste.** Un shader a pantalla completa se paga por píxel: `devicePixelRatio` va topado a
+1.5 y las hebras bajan de 18 a 12 por debajo de 760px de ancho. El bucle se para cuando la
+pestaña pierde el foco y con `prefers-reduced-motion` se pinta un solo fotograma. El scroll
+se lee una vez por frame dentro del `requestAnimationFrame`, sin listener. Sin WebGL, el
+canvas se queda con el fondo liso de `--bg` y la página funciona igual.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** mantener el degradado completo de la nebulosa únicamente en el canvas de fondo; los componentes de UI usan un acento saturado a la vez (The One Nebula Rule).
+- **Do** mantener la mezcla de acentos únicamente en el canvas de fondo; los componentes de UI usan un acento saturado a la vez (The One Nebula Rule).
 - **Do** usar Unbounded en mayúsculas solo para titulares y etiquetas cortas; el cuerpo siempre en minúsculas.
 - **Do** dar sombra y perspectiva solo a los elementos "objeto" (ventana de código, mockups); el resto de la interfaz va plano.
-- **Do** respetar `prefers-reduced-motion` en la nebulosa, el contador de carga y la animación de `proyecto.js`.
+- **Do** respetar `prefers-reduced-motion` en el fondo, el contador de carga y la animación de `proyecto.js`.
 
 ### Don't:
 - **Don't** volver al trío verde/cian/violeta neón de la dirección anterior ni al horizonte de rejilla en perspectiva.

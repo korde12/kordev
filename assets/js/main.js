@@ -16,13 +16,12 @@ const CONFIG = {
 };
 
 /* ---------------------------------------------------------
-   0. Contador de carga (0 â†’ 100) y nebulosa de fondo
+   0. Contador de carga (0 -> 100)
    --------------------------------------------------------- */
-(function loaderYNebula() {
+(function contadorDeCarga() {
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loader = document.getElementById('loader');
   const count = document.getElementById('loaderCount');
-  const canvas = document.getElementById('nebula');
 
   // --- Contador de carga ---
   if (loader && count) {
@@ -49,49 +48,223 @@ const CONFIG = {
     }
   }
 
-  // --- Nebulosa animada (shader "a mano" con canvas 2D) ---
+})();
+
+/* ---------------------------------------------------------
+   0b. Fondo: cintas de luz (WebGL)
+   Sustituye a la nebulosa de canvas 2D desde el 13 dic 2026.
+   Hebras finas en el verde de marca que fluyen y se desplazan
+   por la pantalla segun el scroll de la pagina.
+   --------------------------------------------------------- */
+(function fondoCintas() {
+  const canvas = document.getElementById('fondo');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const resize = () => {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener('resize', resize);
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
 
-  const blobs = [
-    { color: '99,60,220', rx: .32, ry: .28, r: .55, sx: .00011, sy: .00016, phase: 0 },
-    { color: '46,245,143', rx: .68, ry: .62, r: .5,  sx: .00014, sy: .0001,  phase: 2 },
-    { color: '110,168,255', rx: .55, ry: .18, r: .46, sx: .00009, sy: .00019, phase: 4 },
-    { color: '185,139,255', rx: .2, ry: .74, r: .4,  sx: .00017, sy: .00012, phase: 1 }
-  ];
+  const FRAG = `
+precision highp float;
+uniform vec2  uRes;
+uniform float uTime;
+uniform float uScroll;
+uniform vec3  uPrimary;
+uniform vec3  uAura;
+uniform vec3  uAura2;
+uniform vec3  uCore;
+uniform vec3  uBg;
+uniform float uSpeed;
+uniform float uScrollInfluence;
 
-  function frame(t) {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#05050d';
-    ctx.fillRect(0, 0, w, h);
+const int STRANDS = __HEBRAS__;
 
-    blobs.forEach(b => {
-      const cx = (b.rx + Math.sin(t * b.sx + b.phase) * .12) * w;
-      const cy = (b.ry + Math.cos(t * b.sy + b.phase) * .12) * h;
-      const radius = b.r * Math.max(w, h);
-      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      grad.addColorStop(0, `rgba(${b.color},.55)`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-    });
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
 
-    if (!reducido) requestAnimationFrame(frame);
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+
+  float t = uTime * uSpeed;
+  float s = (uScroll - 0.5) * uScrollInfluence;
+
+  // Foco del haz. Arranca a la derecha para no cruzar el titular.
+  float fx =  0.40 + s * 1.15;
+  float fy = -0.26 - s * 0.50;
+
+  float dx = uv.x - fx;
+
+  float ph0  = t * 0.45;
+  float base = fy
+             + 0.150 * sin(dx * 1.5 + ph0)
+             + 0.085 * sin(dx * 2.9 - ph0 * 0.63)
+             + 0.040 * sin(dx * 5.1 + ph0 * 1.21)
+             + dx * (0.14 + s * 0.55);
+
+  float glow = 0.0;
+  float hot  = 0.0;
+
+  for (int i = 0; i < STRANDS; i++){
+    float fi = float(i) / float(STRANDS - 1);
+    float k  = fi - 0.5;
+
+    float ph = t * 0.45 + k * 2.6;
+    float y  = fy
+             + 0.150 * sin(dx * 1.5 + ph)
+             + 0.085 * sin(dx * 2.9 - ph * 0.63 + k * 3.4)
+             + 0.040 * sin(dx * 5.1 + ph * 1.21);
+    y += dx * (0.14 + s * 0.55);
+
+    float kk = k * (0.55 + 1.15 * abs(k));
+    float spread = 0.004 + 0.30 * abs(dx) * (0.55 + 0.45 * sin(t * 0.3 + k * 2.0));
+    y += kk * spread;
+
+    float d = abs(uv.y - y);
+    float w = 0.0016 + 0.0030 * abs(sin(fi * 7.3 + t * 0.55));
+    float strand = pow(w / (d + w), 1.75);
+    float b = 0.45 + 0.55 * sin(fi * 11.0 + t * 0.9);
+    glow += strand * (0.30 + 0.70 * b);
+    hot  += pow(w / (d + w * 0.45), 3.0);
   }
-  requestAnimationFrame(frame);
+
+  glow /= float(STRANDS);
+  hot  /= float(STRANDS);
+
+  // La luz que hay ENTRE las hebras: sin esto parece alambre
+  float ancho = 0.028 + 0.115 * abs(dx);
+  float body  = exp(-pow(abs(uv.y - base) / ancho, 1.45));
+
+  float fade = smoothstep(1.55, 0.20, abs(dx));
+  glow *= fade; hot *= fade; body *= fade;
+
+  // Mientras se ve el hero, el haz se aparta del texto: a la izquierda esta la
+  // columna de copy (escritorio) y arriba esta todo el bloque (movil). En
+  // cuanto se baja un poco, recupera la pantalla entera.
+  float libre = smoothstep(0.02, 0.16, uScroll);
+
+  // El haz vive en la franja baja del viewport, siempre. Es una web con texto
+  // por todas partes: si sube, se come los parrafos.
+  float bajo = smoothstep(0.20, -0.20, uv.y);
+
+  // Ademas, mientras se ve el hero se aparta de la columna de copy (izquierda).
+  float lado = mix(smoothstep(-0.40, 0.26, uv.x), 1.0, libre);
+
+  float margen = bajo * lado;
+  glow *= margen; hot *= margen; body *= margen;
+
+  float dFocus = length((uv - vec2(fx, fy)) * vec2(0.55, 1.0));
+  hot  += 0.60 * exp(-dFocus * 8.0);
+  body += 0.30 * exp(-dFocus * 5.0);
+
+  // Halo ancho azul-violeta: conserva el ambiente de la nebulosa anterior
+  float ambiente = exp(-dFocus * 1.9) * 0.085
+                 + exp(-length(uv - vec2(-0.7, 0.3)) * 2.1) * 0.045;
+
+  vec3 col = uBg;
+  col += uAura2   * ambiente;
+  col += uAura    * body * 0.62;
+  col += uAura    * glow * 0.95;
+  col += uPrimary * glow * 3.00;
+  col += uPrimary * body * body * 0.50;
+  col += uCore    * pow(hot, 1.30) * 1.15;
+
+  float g = hash(gl_FragCoord.xy + fract(uTime) * 100.0);
+  col += (g - 0.5) * 0.018;
+
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+  const gl = canvas.getContext('webgl', {
+    antialias: false, alpha: false, depth: false, stencil: false,
+    powerPreference: 'low-power'
+  });
+  if (!gl) return;   // Sin WebGL se queda el fondo liso del CSS.
+
+  const compilar = (tipo, src) => {
+    const sh = gl.createShader(tipo);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(sh)); return null; }
+    return sh;
+  };
+  // En moviles menos hebras: el shader se paga por pixel y por iteracion.
+  const hebras = window.innerWidth < 760 ? 12 : 18;
+  const vs = compilar(gl.VERTEX_SHADER, VERT);
+  const fs = compilar(gl.FRAGMENT_SHADER, FRAG.replace('__HEBRAS__', hebras));
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return; }
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const u = (n) => gl.getUniformLocation(prog, n);
+  const uRes = u('uRes'), uTime = u('uTime'), uScroll = u('uScroll');
+
+  const rgb = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  };
+  // Paleta de kordev, no la del efecto original
+  gl.uniform3fv(u('uPrimary'), rgb('#2ef58f'));   // --accent
+  gl.uniform3fv(u('uAura'),    rgb('#18664a'));   // verde apagado para la estela
+  gl.uniform3fv(u('uAura2'),   rgb('#2a2560'));   // violeta apagado de la nebulosa anterior
+  gl.uniform3fv(u('uCore'),    rgb('#eafff4'));
+  gl.uniform3fv(u('uBg'),      rgb('#05050d'));   // --bg
+  gl.uniform1f(u('uSpeed'), 1.0);
+  gl.uniform1f(u('uScrollInfluence'), 1.0);
+
+  let w = 0, h = 0;
+  const medir = () => {
+    // Tope de 1.5 en pantallas retina: el shader se paga por pixel
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const nw = Math.max(1, Math.round(window.innerWidth * dpr));
+    const nh = Math.max(1, Math.round(window.innerHeight * dpr));
+    if (nw === w && nh === h) return;
+    w = canvas.width = nw; h = canvas.height = nh;
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(uRes, w, h);
+  };
+
+  const progreso = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  };
+
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, scroll = progreso();
+  const t0 = performance.now();
+
+  const frame = (now) => {
+    medir();
+    // El scroll se lee una vez por frame: sin listener y sin reflow
+    scroll += (progreso() - scroll) * 0.06;
+    gl.uniform1f(uScroll, scroll);
+    gl.uniform1f(uTime, (now - t0) / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    raf = requestAnimationFrame(frame);
+  };
+
+  const unFotograma = () => {
+    medir();
+    gl.uniform1f(uScroll, progreso());
+    gl.uniform1f(uTime, 8);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const puede = () => !reducido.matches && !document.hidden;
+  const arrancar = () => { if (!raf && puede()) raf = requestAnimationFrame(frame); };
+  const parar = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+
+  if (puede()) arrancar(); else unFotograma();
+
+  document.addEventListener('visibilitychange', () => document.hidden ? parar() : arrancar());
+  window.addEventListener('resize', () => { if (!raf) unFotograma(); });
+  reducido.addEventListener('change', () => { parar(); puede() ? arrancar() : unFotograma(); });
 })();
 
 /* ---------------------------------------------------------
