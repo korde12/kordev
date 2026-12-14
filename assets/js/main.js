@@ -232,7 +232,7 @@ void main(){
   gl.uniform1f(u('uSpeed'), 1.0);
   gl.uniform1f(u('uScrollInfluence'), 1.0);
   // data-suave en el <canvas> de las paginas con texto de arriba abajo
-  gl.uniform1f(u('uFuerza'), canvas.dataset.suave !== undefined ? 0.42 : 1.0);
+  gl.uniform1f(u('uFuerza'), canvas.dataset.suave !== undefined ? (parseFloat(canvas.dataset.suave) || 0.42) : 1.0);
 
   let w = 0, h = 0;
   const medir = () => {

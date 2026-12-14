@@ -254,10 +254,14 @@ const PROYECTOS = [
     pastilla.style.transform = 'translateX(' + b.offsetLeft + 'px)';
   }
 
-  botones.forEach(b => b.addEventListener('click', () => {
+  // El filtro vive en la URL igual que la ficha: un filtro puesto se puede
+  // compartir y sobrevive a recargar la página.
+  function aplicarFiltro(f, conHistoria) {
+    const b = [...botones].find(x => x.getAttribute('data-filtro') === f) || botones[0];
+    f = b.getAttribute('data-filtro');
     botones.forEach(x => x.classList.toggle('is-active', x === b));
     moverPastilla();
-    const f = b.getAttribute('data-filtro');
+
     let n = 0;
     rejilla.querySelectorAll('.pcard').forEach(c => {
       const visible = f === 'todos' || c.getAttribute('data-cat') === f;
@@ -273,11 +277,23 @@ const PROYECTOS = [
       }
     });
     cuenta.innerHTML = '<b>0' + n + '</b> proyecto' + (n === 1 ? '' : 's');
+    // Con un solo resultado, la tarjeta ocupa la fila entera en vez de dejar
+    // media rejilla vacía.
+    rejilla.classList.toggle('rejilla--sola', n === 1);
+
+    if (conHistoria) {
+      const url = f === 'todos' ? location.pathname : location.pathname + '?filtro=' + f;
+      history.pushState({ filtro: f }, '', url);
+    }
+  }
+
+  botones.forEach(b => b.addEventListener('click', () => {
+    aplicarFiltro(b.getAttribute('data-filtro'), true);
   }));
 
   window.addEventListener('resize', moverPastilla);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverPastilla);
-  moverPastilla();
+  aplicarFiltro(new URLSearchParams(location.search).get('filtro') || 'todos', false);
 
   /* ---------- foco luminoso y tilt ---------- */
   const fino = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -422,7 +438,9 @@ const PROYECTOS = [
 
   // Atrás/adelante del navegador y apertura directa por URL
   window.addEventListener('popstate', () => {
-    const slug = new URLSearchParams(location.search).get('proyecto');
+    const q = new URLSearchParams(location.search);
+    if (!q.get('proyecto')) aplicarFiltro(q.get('filtro') || 'todos', false);
+    const slug = q.get('proyecto');
     const p = slug ? porSlug(slug) : null;
     if (p) { if (!actual || actual.slug !== p.slug) abrir(p, false); }
     else if (actual) ocultar();

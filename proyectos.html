@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -73,17 +73,8 @@
   </div>
 </aside>
 
-<!-- ============ BARRA SUPERIOR ============ -->
-<header class="topbar">
-  <a class="logo" href="/" aria-label="kordev, ir al inicio">
-    <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
-    <span class="logo__word">kordev</span>
-  </a>
-  <div class="topbar__right">
-    <span class="estado">3 proyectos en producción</span>
-    <a class="btn btn--sm btn--primary" id="navWaLink" href="#" target="_blank" rel="noopener">Escríbeme</a>
-  </div>
-</header>
+<!-- ============ ESTADO (el raíl ya hace de cabecera) ============ -->
+<p class="estado estado--flota">3 proyectos en producción</p>
 
 <main>
   <div class="container">
@@ -96,14 +87,16 @@
       <p class="page-hero__side">De cada proyecto: qué construí, con qué stack y el problema técnico que hubo que resolver. Salvo la app, que es una demo, <strong>todos están en producción con clientes reales</strong>. Pulsa una tarjeta para abrir su ficha sin salir de aquí.</p>
     </div>
 
-    <div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos">
-      <span class="filtros__pastilla" id="filtrosPastilla" aria-hidden="true"></span>
-      <button class="filtros__btn is-active" data-filtro="todos">Todos <span class="n">4</span></button>
-      <button class="filtros__btn" data-filtro="tiendas">Tiendas online <span class="n">2</span></button>
-      <button class="filtros__btn" data-filtro="reservas">Webs con reservas <span class="n">1</span></button>
-      <button class="filtros__btn" data-filtro="apps">Apps <span class="n">1</span></button>
+    <div class="filtros-fila">
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos">
+        <span class="filtros__pastilla" id="filtrosPastilla" aria-hidden="true"></span>
+        <button class="filtros__btn is-active" data-filtro="todos">Todos <span class="n">4</span></button>
+        <button class="filtros__btn" data-filtro="tiendas">Tiendas online <span class="n">2</span></button>
+        <button class="filtros__btn" data-filtro="reservas">Webs con reservas <span class="n">1</span></button>
+        <button class="filtros__btn" data-filtro="apps">Apps <span class="n">1</span></button>
+      </div>
+      <p class="filtros__cuenta" id="filtrosCuenta" aria-live="polite"><b>04</b> proyectos</p>
     </div>
-    <p class="filtros__cuenta" id="filtrosCuenta" aria-live="polite"><b>04</b> proyectos</p>
 
     <div class="rejilla" id="rejillaProyectos"></div>
 
@@ -178,7 +171,7 @@
 }
 </script>
 
-<script src="assets/js/main.js?v=20261214a"></script>
-<script src="assets/js/proyectos.js?v=20261214a"></script>
+<script src="assets/js/main.js?v=20261214b"></script>
+<script src="assets/js/proyectos.js?v=20261214b"></script>
 </body>
 </html>

@@ -2356,3 +2356,189 @@ input[type=range]::-moz-range-thumb{
   /* el móvil de la maqueta asoma 6px fuera; a 320 eso ya es scroll lateral */
   .phone{ right:0; }
 }
+
+/* =========================================================
+   P0 · ANCHO: composición editorial a todo lo ancho
+   El contenido vivía en una columna de 1180px centrada; con el raíl, a 1920
+   eso dejaba 435px muertos a la izquierda y 345px a la derecha.
+   ========================================================= */
+.container{
+  max-width:1680px;
+  padding-inline:clamp(24px,3.4vw,72px);
+}
+/* El hero y los bloques de prosa no crecen con el contenedor: una línea de
+   120 caracteres no se lee. El ancho extra se lo quedan rejillas y maquetas. */
+.hero__text,
+.section__sub,
+.split-head p,
+.page-hero__side,
+.camino__intro{ max-width:52ch; }
+.about-cols p,
+.bento__pie,
+.svc p{ max-width:60ch; }
+
+/* =========================================================
+   P1 · HERO ASIMÉTRICO Y DENSIDAD
+   ========================================================= */
+body.tiene-rail .hero{
+  padding:clamp(80px,9vh,120px) 0 clamp(60px,7vh,96px);
+  min-height:calc(100svh - 40px);
+  display:flex;
+  align-items:center;
+}
+body.tiene-rail .hero__inner{
+  grid-template-columns:7fr 5fr;
+  align-items:start;
+  gap:clamp(32px,3vw,56px);
+  width:100%;
+}
+/* El panel de código sale a sangre por el borde derecho: el cuadrante de
+   arriba a la derecha dejaba de estar vacío. */
+body.tiene-rail .hero__window{
+  margin-right:calc(-1 * clamp(24px,3.4vw,72px));
+  margin-top:6px;
+}
+body.tiene-rail .hero__content{ min-width:0; }
+body.tiene-rail .hero__title{
+  font-size:clamp(2.6rem,4.3vw,5.1rem);
+  line-height:.98;
+  letter-spacing:-.035em;
+  margin-bottom:clamp(22px,2.4vw,36px);
+  text-wrap:initial;
+}
+@media (min-width:1500px){
+  body.tiene-rail .hero__inner{ grid-template-columns:7.6fr 4.4fr; }
+  body.tiene-rail .hero__window{ margin-top:clamp(30px,5vh,64px); }
+}
+body.tiene-rail .hero__title .serif{ font-size:1.02em; }
+body.tiene-rail .hero__actions .btn--lg{
+  font-size:clamp(.82rem,1vw,.98rem);
+  padding:19px 38px;
+}
+
+/* Densidad: las secciones respiraban 104px arriba y abajo en todas partes */
+body.tiene-rail .section{ padding:clamp(56px,6.4vw,96px) 0; }
+
+/* La barra superior desaparece: el raíl ya es la cabecera. Solo queda el
+   estado, flotando en la esquina. */
+body.tiene-rail{ padding-top:0; }
+html{ scroll-padding-top:24px; }
+.estado--flota{
+  position:fixed;
+  top:22px;
+  right:clamp(18px,2.4vw,40px);
+  z-index:60;
+  margin:0;
+  backdrop-filter:blur(10px);
+  background:rgba(8,10,20,.72);
+}
+@media (max-width:760px){
+  .estado--flota{ display:none; }
+}
+
+/* Las cintas suben de intensidad en la portada: para que no se coman el texto,
+   los bloques con párrafos largos llevan un velo oscuro detrás. */
+.project__info,
+.section__head,
+.hero__content{ position:relative; z-index:1; }
+.project__info::before,
+.section__head::before{
+  content:"";
+  position:absolute;
+  inset:-26px -34px;
+  z-index:-1;
+  background:radial-gradient(ellipse at 30% 50%, rgba(5,5,12,.92) 0%, rgba(5,5,12,.72) 55%, transparent 100%);
+  pointer-events:none;
+}
+
+/* CTA final: era un bloque de ~430px con la mitad derecha vacía y la llave
+   recortada. Pasa a rejilla: titular a la izquierda, botón a la derecha. */
+@media (min-width:900px){
+  .cta-final{
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+    align-items:center;
+    column-gap:clamp(32px,4vw,72px);
+    padding:clamp(36px,3.6vw,52px) clamp(36px,4vw,64px);
+    margin-block:clamp(48px,6vh,72px);
+  }
+  .cta-final .eyebrow{ grid-column:1; }
+  .cta-final__titulo{ grid-column:1; margin:14px 0 10px; font-size:clamp(1.6rem,2.6vw,2.4rem); }
+  .cta-final p{ grid-column:1; margin:0; }
+  .cta-final .btn{ grid-column:2; grid-row:1 / span 3; justify-self:end; }
+  .cta-final::after{ display:none; }
+}
+
+/* =========================================================
+   P2 · COLOR, LISTA DE SERVICIOS Y DENSIDAD DEL BENTO
+   ========================================================= */
+/* El azul era de otra paleta: los números del proceso y la chapa DEMO pasan
+   al verde de la interfaz. El color de cliente solo vive en las mini-UI. */
+.timeline__seal{
+  border-color:rgba(46,245,143,.45);
+  box-shadow:0 0 0 4px var(--bg), 0 0 14px -4px rgba(46,245,143,.55);
+  color:var(--accent);
+}
+.pill-estado--demo{
+  color:var(--text-dim);
+  border-color:var(--border);
+  background:rgba(241,239,247,.05);
+}
+.pill-estado--demo::before{ background:var(--text-faint); box-shadow:none; }
+
+/* Los deslizadores sin pista propia heredaban el azul del sistema */
+input[type=range]{ accent-color:var(--accent); }
+input[type=range]::-webkit-slider-runnable-track{ background:transparent; }
+input[type=range]::-moz-range-track{ background:transparent; }
+input[type=range]::-moz-range-progress{ background:var(--accent); height:6px; border-radius:4px; }
+
+/* Lista de servicios: la descripción siempre debajo, no colgando del título */
+.svc-lista li{ display:grid; gap:6px; align-content:start; }
+.svc-lista b{ font-size:1.1rem; }
+
+/* Bento: celdas a la altura de su contenido, con un dato secundario que
+   rellena el hueco en vez de aire. */
+.bento__caja{ min-height:0; gap:14px; padding:26px 28px; }
+.bento__cifra{ margin-bottom:0; }
+.bento__extra{
+  font-family:var(--mono);
+  font-size:.66rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  border-top:1px solid var(--border-soft);
+  padding-top:12px;
+  margin:0;
+}
+
+/* Filtros y contador en la misma fila; el contador a la derecha */
+.filtros-fila{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px 28px;
+  flex-wrap:wrap;
+  margin-bottom:clamp(26px,3vw,40px);
+}
+.filtros-fila .filtros{ margin-bottom:0; }
+.filtros-fila .filtros__cuenta{ margin:0; }
+/* Un único resultado: la tarjeta ocupa la fila entera */
+.rejilla--sola{ grid-template-columns:minmax(0,1fr); }
+.rejilla--sola .pcard__visual{ aspect-ratio:16/8.2; }
+
+/* El proceso ocupaba media pantalla: a partir de 1100px va a dos columnas */
+@media (min-width:1100px){
+  .split-head + .timeline{
+    max-width:none;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:clamp(72px,7vw,130px);
+    padding-left:0;
+  }
+  .split-head + .timeline .timeline__item{ padding-left:56px; }
+  .split-head + .timeline .timeline__seal{ left:0; }
+}
+
+/* La portada crece con la tarjeta: el marco estaba topado en 470px y a 1920
+   dejaba la tarjeta medio vacía. */
+.pcard__visual .mock{ max-width:none; }

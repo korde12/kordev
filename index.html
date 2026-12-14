@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -58,7 +58,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 </div>
 
 <!-- ============ FONDO: CINTAS DE LUZ ============ -->
-<canvas class="fondo" id="fondo" data-suave aria-hidden="true"></canvas>
+<canvas class="fondo" id="fondo" data-suave="0.82" aria-hidden="true"></canvas>
 
 <!-- ============ CURSOR ============ -->
 
@@ -84,17 +84,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </aside>
 
-<!-- ============ BARRA SUPERIOR ============ -->
-<header class="topbar">
-  <a class="logo" href="/" aria-label="kordev, ir al inicio">
-    <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
-    <span class="logo__word">kordev</span>
-  </a>
-  <div class="topbar__right">
-    <span class="estado">3 proyectos en producción</span>
-    <a class="btn btn--sm btn--primary" id="navWaLink" href="#" target="_blank" rel="noopener">Escríbeme</a>
-  </div>
-</header>
+<!-- ============ ESTADO (el raíl ya hace de cabecera) ============ -->
+<p class="estado estado--flota">3 proyectos en producción</p>
 
 <main>
 
@@ -107,7 +98,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       <h1 class="hero__title hero__title--largo">
         Desarrollo y mantengo<br>
-        <span class="serif">software en producción.</span>
+        software en <span class="serif">producción.</span>
       </h1>
 
       <p class="hero__text">
@@ -333,18 +324,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <article class="bento__caja glass bento__caja--ancha reveal">
         <span class="bento__cifra">47 MB <span class="serif">a</span> 4,7 MB</span>
         <p class="bento__pie">Lo que pesaban las imágenes de Wall Burger antes y después de pasarlas a WebP. Diez veces menos para la misma carta.</p>
+        <p class="bento__extra">Imágenes en WebP · wallburguer.com</p>
       </article>
       <article class="bento__caja glass reveal">
         <span class="bento__cifra">0 €</span>
         <p class="bento__pie">De alojamiento al mes después de reescribir su backend sobre Cloudflare.</p>
+        <p class="bento__extra">Pages Functions + D1</p>
       </article>
       <article class="bento__caja glass reveal">
         <span class="bento__cifra">27<span class="bento__mini">modelos de iPhone</span></span>
         <p class="bento__pie">Cubiertos con solo 3 plantillas en el catálogo de The Factory Phone, para que el panel siga siendo manejable.</p>
+        <p class="bento__extra">3 plantillas por módulo de cámara</p>
       </article>
       <article class="bento__caja glass reveal">
         <span class="bento__cifra">3</span>
         <p class="bento__pie">Webs en producción con clientes reales, más una app móvil de demostración.</p>
+        <p class="bento__extra">Wall Burger · The Factory Phone · Tapisol</p>
       </article>
       <article class="bento__caja glass bento__caja--ancha reveal">
         <span class="bento__cifra">De principio <span class="serif">a fin</span></span>
@@ -365,7 +360,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <div class="split-head">
       <div>
         <p class="eyebrow">// servicios</p>
-        <h2 class="titulo-mixto" id="servTitulo">Si has llegado buscando <span class="serif">quien te haga la web.</span></h2>
+        <h2 class="titulo-mixto" id="servTitulo">Si has llegado buscando quien te haga <span class="serif">la web.</span></h2>
       </div>
       <p>Trabajo como freelance para negocios de Lebrija y la provincia de Sevilla. Presupuesto cerrado antes de empezar y primera consulta gratis.</p>
     </div>
@@ -388,7 +383,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="about-cols">
         <div>
           <p class="eyebrow">// sobre mí</p>
-          <h2 class="titulo-mixto" id="bioTitulo">De montar TPV en bares <span class="serif">a escribir el código.</span></h2>
+          <h2 class="titulo-mixto" id="bioTitulo">De montar TPV en bares a escribir <span class="serif">el código.</span></h2>
         </div>
         <div>
           <p>Empecé como <strong>técnico de TPV</strong> en una empresa de sistemas para hostelería: montaba los equipos de bares y restaurantes. Conozco por dentro el negocio para el que hoy escribo código, y eso cambia las preguntas que hago antes de empezar nada.</p>
@@ -405,7 +400,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <div class="container">
     <div class="cta-final reveal">
       <p class="eyebrow">// hablamos</p>
-      <h2 class="cta-final__titulo">Cuéntame qué necesitas <span class="serif">y te digo cómo lo haría.</span></h2>
+      <h2 class="cta-final__titulo">Cuéntame qué necesitas y te digo cómo <span class="serif">lo haría.</span></h2>
       <p>Hay dos caminos: uno para negocios que quieren web o tienda, y otro para equipos que estén buscando un desarrollador. Respondo normalmente en menos de 24 horas.</p>
       <a class="btn btn--dark" href="/contacto">Abrir contacto →</a>
     </div>
@@ -486,6 +481,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 }
 </script>
 
-<script src="assets/js/main.js?v=20261214a"></script>
+<script src="assets/js/main.js?v=20261214b"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -73,17 +73,8 @@
   </div>
 </aside>
 
-<!-- ============ BARRA SUPERIOR ============ -->
-<header class="topbar">
-  <a class="logo" href="/" aria-label="kordev, ir al inicio">
-    <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
-    <span class="logo__word">kordev</span>
-  </a>
-  <div class="topbar__right">
-    <span class="estado">Presupuesto gratis</span>
-    <a class="btn btn--sm btn--primary" id="navWaLink" href="#" target="_blank" rel="noopener">Escríbeme</a>
-  </div>
-</header>
+<!-- ============ ESTADO (el raíl ya hace de cabecera) ============ -->
+<p class="estado estado--flota">Presupuesto gratis</p>
 
 <main>
   <div class="container">
@@ -91,7 +82,7 @@
     <div class="page-hero">
       <div>
         <span class="eyebrow eyebrow--vivo"><b>02</b> // Servicios</span>
-        <h1 class="page-hero__titulo">Lo que hago<br><span class="serif">para tu negocio.</span></h1>
+        <h1 class="page-hero__titulo">Lo que hago<br>para <span class="serif">tu negocio.</span></h1>
       </div>
       <p class="page-hero__side">Trabajo como freelance para negocios de Lebrija y la provincia de Sevilla: diseño, desarrollo, publico y me quedo para el mantenimiento. <strong>La primera consulta y el presupuesto son gratis</strong>, y si tu proyecto no encaja te lo digo desde el principio.</p>
     </div>
@@ -127,7 +118,7 @@
       <div class="need-grid">
         <div>
           <span class="eyebrow eyebrow--vivo">// ¿Por dónde empiezo?</span>
-          <h2 id="needTitulo">Mueve la barra hasta <span class="serif">lo que te hace falta.</span></h2>
+          <h2 id="needTitulo">Mueve la barra hasta lo que te <span class="serif">hace falta.</span></h2>
           <p>No todos los negocios necesitan lo mismo. Dime dónde estás y te digo por dónde empezaría yo.</p>
           <input type="range" id="needRango" min="0" max="3" step="1" value="0" style="--relleno:0%" aria-label="Qué necesita tu negocio">
           <div class="range-labels"><span>Que me encuentren</span><span>Que me llamen</span><span>Vender online</span><span>Ya tengo web</span></div>
@@ -214,6 +205,6 @@
 }
 </script>
 
-<script src="assets/js/main.js?v=20261214a"></script>
+<script src="assets/js/main.js?v=20261214b"></script>
 </body>
 </html>
