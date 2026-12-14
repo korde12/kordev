@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    Portfolio — Marco Cordero
    JS sin dependencias.
    ⚙️  TODO lo que tienes que cambiar está en CONFIG.
@@ -85,9 +85,19 @@ uniform float uSpeed;
 uniform float uScrollInfluence;
 uniform float uFuerza;
 
-const int STRANDS = __HEBRAS__;
+const int CINTAS = 3;
+const int HILOS  = __HEBRAS__;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+
+// Curva maestra: todas las cintas e hilos la comparten, por eso se leen
+// como el mismo haz y no como alambres sueltos.
+float curva(float x, float ph, float s){
+  return 0.150 * sin(x * 1.5 + ph)
+       + 0.085 * sin(x * 2.9 - ph * 0.63)
+       + 0.040 * sin(x * 5.1 + ph * 1.21)
+       + x * (0.14 + s * 0.55);
+}
 
 void main(){
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
@@ -95,89 +105,62 @@ void main(){
   float t = uTime * uSpeed;
   float s = (uScroll - 0.5) * uScrollInfluence;
 
-  // Foco del haz. Arranca a la derecha para no cruzar el titular.
-  float fx =  0.40 + s * 1.15;
-  float fy = -0.26 - s * 0.50;
-
+  float fx =  0.34 + s * 1.05;
+  float fy =  0.05 - s * 0.62;
   float dx = uv.x - fx;
 
-  float ph0  = t * 0.45;
-  float base = fy
-             + 0.150 * sin(dx * 1.5 + ph0)
-             + 0.085 * sin(dx * 2.9 - ph0 * 0.63)
-             + 0.040 * sin(dx * 5.1 + ph0 * 1.21)
-             + dx * (0.14 + s * 0.55);
+  float nucleo = 0.0;   // 2-3px casi blancos: el filo de la cinta
+  float halo   = 0.0;   // el desenfoque ancho que la hace luz y no alambre
+  float apoyo  = 0.0;   // hilos finos separados, de acompanamiento
 
-  float glow = 0.0;
-  float hot  = 0.0;
+  for (int i = 0; i < CINTAS; i++){
+    float fi = float(i);
+    float ph = t * 0.42 + fi * 2.10;
+    float y  = fy + curva(dx, ph, s) + (fi - 1.0) * (0.075 + 0.17 * abs(dx));
+    float d  = abs(uv.y - y);
 
-  for (int i = 0; i < STRANDS; i++){
-    float fi = float(i) / float(STRANDS - 1);
-    float k  = fi - 0.5;
+    float wc = 0.0014 + 0.0007 * sin(t * 0.70 + fi * 3.0);
+    nucleo += pow(wc / (d + wc), 1.85);
 
-    float ph = t * 0.45 + k * 2.6;
-    float y  = fy
-             + 0.150 * sin(dx * 1.5 + ph)
-             + 0.085 * sin(dx * 2.9 - ph * 0.63 + k * 3.4)
-             + 0.040 * sin(dx * 5.1 + ph * 1.21);
-    y += dx * (0.14 + s * 0.55);
-
-    float kk = k * (0.55 + 1.15 * abs(k));
-    float spread = 0.004 + 0.30 * abs(dx) * (0.55 + 0.45 * sin(t * 0.3 + k * 2.0));
-    y += kk * spread;
-
-    float d = abs(uv.y - y);
-    float w = 0.0016 + 0.0030 * abs(sin(fi * 7.3 + t * 0.55));
-    float strand = pow(w / (d + w), 1.75);
-    float b = 0.45 + 0.55 * sin(fi * 11.0 + t * 0.9);
-    glow += strand * (0.30 + 0.70 * b);
-    hot  += pow(w / (d + w * 0.45), 3.0);
+    float wh = 0.026 + 0.055 * abs(dx);
+    halo   += exp(-pow(d / wh, 1.45)) * (0.58 + 0.42 * sin(t * 0.50 + fi * 2.0));
   }
+  nucleo /= float(CINTAS);
+  halo   /= float(CINTAS);
 
-  glow /= float(STRANDS);
-  hot  /= float(STRANDS);
+  for (int i = 0; i < HILOS; i++){
+    float fk = float(i) / float(HILOS - 1) - 0.5;
+    float ph = t * 0.38 + fk * 4.20;
+    float y  = fy + curva(dx, ph, s) + fk * (0.34 + 0.62 * abs(dx));
+    float d  = abs(uv.y - y);
+    float w  = 0.0013 + 0.0015 * abs(sin(float(i) * 7.3 + t * 0.55));
+    apoyo += pow(w / (d + w), 1.80);
+  }
+  apoyo /= float(HILOS);
 
-  // La luz que hay ENTRE las hebras: sin esto parece alambre
-  float ancho = 0.028 + 0.115 * abs(dx);
-  float body  = exp(-pow(abs(uv.y - base) / ancho, 1.45));
+  float fade = smoothstep(1.70, 0.18, abs(dx));
+  nucleo *= fade; halo *= fade; apoyo *= fade;
 
-  float fade = smoothstep(1.55, 0.20, abs(dx));
-  glow *= fade; hot *= fade; body *= fade;
-
-  // Mientras se ve el hero, el haz se aparta del texto: a la izquierda esta la
-  // columna de copy (escritorio) y arriba esta todo el bloque (movil). En
-  // cuanto se baja un poco, recupera la pantalla entera.
-  float libre = smoothstep(0.02, 0.16, uScroll);
-
-  // El haz vive en la franja baja del viewport, siempre. Es una web con texto
-  // por todas partes: si sube, se come los parrafos.
-  float bajo = smoothstep(0.20, -0.20, uv.y);
-
-  // Ademas, mientras se ve el hero se aparta de la columna de copy (izquierda).
-  float lado = mix(smoothstep(-0.40, 0.26, uv.x), 1.0, libre);
-
-  float margen = bajo * lado;
-  glow *= margen; hot *= margen; body *= margen;
+  // El haz ya no se esconde en la franja baja: cruza el tercio medio. El
+  // texto se protege con velos en CSS, no apagando la luz.
+  float banda = smoothstep(0.78, -0.42, uv.y);
+  nucleo *= banda; halo *= banda; apoyo *= banda;
 
   float dFocus = length((uv - vec2(fx, fy)) * vec2(0.55, 1.0));
-  hot  += 0.60 * exp(-dFocus * 8.0);
-  body += 0.30 * exp(-dFocus * 5.0);
+  nucleo += 0.22 * exp(-dFocus * 11.0);
+  halo   += 0.16 * exp(-dFocus * 6.5);
 
-  // Paginas interiores: el texto llega a todas las alturas del viewport, asi
-  // que el haz baja de intensidad para no comerse los parrafos.
-  glow *= uFuerza; hot *= uFuerza; body *= uFuerza;
+  nucleo *= uFuerza; halo *= uFuerza; apoyo *= uFuerza;
 
-  // Halo ancho azul-violeta: conserva el ambiente de la nebulosa anterior
-  float ambiente = exp(-dFocus * 1.9) * 0.085
-                 + exp(-length(uv - vec2(-0.7, 0.3)) * 2.1) * 0.045;
+  float ambiente = exp(-dFocus * 1.9) * 0.050
+                 + exp(-length(uv - vec2(-0.7, 0.3)) * 2.1) * 0.022;
 
   vec3 col = uBg;
   col += uAura2   * ambiente;
-  col += uAura    * body * 0.62;
-  col += uAura    * glow * 0.95;
-  col += uPrimary * glow * 3.00;
-  col += uPrimary * body * body * 0.50;
-  col += uCore    * pow(hot, 1.30) * 1.15;
+  col += uAura    * halo * 0.62;
+  col += uPrimary * halo * halo * 1.05;
+  col += uPrimary * apoyo * 2.05;
+  col += uCore    * pow(nucleo, 1.05) * 1.85;
 
   float g = hash(gl_FragCoord.xy + fract(uTime) * 100.0);
   col += (g - 0.5) * 0.018;
@@ -199,7 +182,7 @@ void main(){
     return sh;
   };
   // En moviles menos hebras: el shader se paga por pixel y por iteracion.
-  const hebras = window.innerWidth < 760 ? 12 : 18;
+  const hebras = window.innerWidth < 760 ? 6 : 9;
   const vs = compilar(gl.VERTEX_SHADER, VERT);
   const fs = compilar(gl.FRAGMENT_SHADER, FRAG.replace('__HEBRAS__', hebras));
   if (!vs || !fs) return;
@@ -225,14 +208,14 @@ void main(){
   };
   // Paleta de kordev, no la del efecto original
   gl.uniform3fv(u('uPrimary'), rgb('#2ef58f'));   // --accent
-  gl.uniform3fv(u('uAura'),    rgb('#18664a'));   // verde apagado para la estela
-  gl.uniform3fv(u('uAura2'),   rgb('#2a2560'));   // violeta apagado de la nebulosa anterior
-  gl.uniform3fv(u('uCore'),    rgb('#eafff4'));
-  gl.uniform3fv(u('uBg'),      rgb('#05050d'));   // --bg
+  gl.uniform3fv(u('uAura'),    rgb('#1d7a52'));   // verde de la estela
+  gl.uniform3fv(u('uAura2'),   rgb('#0d3326'));   // ambiente verde oscuro (antes violeta)
+  gl.uniform3fv(u('uCore'),    rgb('#ecffd6'));   // nucleo lima: es luz, no color de interfaz
+  gl.uniform3fv(u('uBg'),      rgb('#050706'));   // --bg
   gl.uniform1f(u('uSpeed'), 1.0);
   gl.uniform1f(u('uScrollInfluence'), 1.0);
   // data-suave en el <canvas> de las paginas con texto de arriba abajo
-  gl.uniform1f(u('uFuerza'), canvas.dataset.suave !== undefined ? (parseFloat(canvas.dataset.suave) || 0.42) : 1.0);
+  gl.uniform1f(u('uFuerza'), canvas.dataset.suave !== undefined ? (parseFloat(canvas.dataset.suave) || 0.78) : 1.0);
 
   let w = 0, h = 0;
   const medir = () => {
@@ -398,6 +381,17 @@ void main(){
       cls: node.nodeType === Node.ELEMENT_NODE ? node.className : null
     }))
     .filter(r => r.text.length);
+
+  // Copia fantasma del codigo final: el panel nunca se ve vacio mientras
+  // "teclea", se intuye el esqueleto y la escritura lo va encendiendo.
+  const fantasma = codeEl.cloneNode(true);
+  fantasma.className = 'window__code window__code--fantasma';
+  fantasma.setAttribute('aria-hidden', 'true');
+  const pila = document.createElement('div');
+  pila.className = 'window__pila';
+  codeEl.parentNode.insertBefore(pila, codeEl);
+  pila.appendChild(fantasma);
+  pila.appendChild(codeEl);
 
   codeEl.textContent = '';
   const caret = document.createElement('span');

@@ -17,21 +17,46 @@
   line-gap-override:0%;
 }
 
-:root{
-  --bg:            #05050d;
-  --bg-alt:        #090a16;
-  --surface:       #10101f;
-  --surface-2:     #161829;
-  --border:        #262a42;
-  --border-soft:   #1a1c2f;
+/* Lo mismo para Unbounded. El titular es el LCP y, al crecer con la pasada
+   de luz, cambiar de Hanken (estrecha) a Unbounded (ancha) le añadía una
+   línea y empujaba el párrafo: CLS 0,146. Verdana medida contra Unbounded
+   a 100px da 115%. */
+@font-face{
+  font-family:'Unbounded Fallback';
+  src:local('Verdana'), local('Tahoma'), local('DejaVu Sans'), local('Arial');
+  size-adjust:115%;
+  ascent-override:90%;
+  descent-override:22%;
+  line-gap-override:0%;
+}
 
-  --text:          #f1eff7;
-  --text-dim:      #a6a5bf;
-  --text-faint:    #8584a3;
+/* Y para la mono: la píldora "// DESARROLLADOR WEB · LEBRIJA, SEVILLA"
+   cambiaba de 2 a 3 líneas al entrar JetBrains Mono y empujaba el titular.
+   Courier New mide exactamente igual (medido: 2652 px a 100 px). */
+@font-face{
+  font-family:'Mono Fallback';
+  src:local('Courier New'), local('Lucida Console'), local('Consolas');
+  size-adjust:100%;
+  ascent-override:88%;
+  descent-override:22%;
+  line-gap-override:0%;
+}
+
+:root{
+  --bg:            #050706;
+  --bg-alt:        #070b09;
+  --surface:       #0a0d0b;
+  --surface-2:     #0f1411;
+  --border:        #26332c;
+  --border-soft:   #18211c;
+
+  --text:          #edf5f0;
+  --text-dim:      #b9c6bb;
+  --text-faint:    #8ba095;
 
   --accent:        #2ef58f;
-  --accent-2:      #6ea8ff;
-  --accent-3:      #b98bff;
+  --accent-2:      #7ff0c4;
+  --accent-3:      #d8ff8f;
   --accent-glow:   rgba(46, 245, 143, .3);
 
   /* Marcas ajenas: cada canal de contacto lleva su color oficial */
@@ -42,9 +67,9 @@
   --radius-lg:     4px;
   --maxw:          1180px;
 
-  --display:       'Unbounded', 'Hanken Grotesk', sans-serif;
+  --display:       'Unbounded', 'Unbounded Fallback', 'Hanken Grotesk', sans-serif;
   --font:          'Hanken Grotesk', 'Hanken Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono:          'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --mono:          'JetBrains Mono', 'Mono Fallback', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --shadow:        0 24px 60px -22px rgba(0,0,0,.85);
 }
@@ -182,7 +207,7 @@ body.is-loading{ overflow:hidden; }
 }
 
 .btn--glass{
-  background:rgba(22,24,41,.5);
+  background:rgba(16,22,18,.5);
   color:var(--text);
   border-color:var(--border);
   box-shadow:0 24px 50px -28px rgba(0,0,0,.75);
@@ -193,7 +218,7 @@ body.is-loading{ overflow:hidden; }
   border-color:var(--accent-2);
   color:var(--accent-2);
   transform:translateY(-2px);
-  box-shadow:0 28px 56px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(110,168,255,.12);
+  box-shadow:0 28px 56px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(127,240,196,.12);
 }
 
 .btn--lg{ padding:16px 30px; font-size:.96rem; }
@@ -211,7 +236,7 @@ body.is-loading{ overflow:hidden; }
   border-bottom:1px solid transparent;
 }
 .nav.is-scrolled{
-  background:rgba(5,5,13,.85);
+  background:rgba(5,8,6,.85);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   border-bottom-color:var(--border-soft);
@@ -367,7 +392,7 @@ body.is-loading{ overflow:hidden; }
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:var(--radius);
-  box-shadow:var(--shadow), 0 0 0 1px rgba(110,168,255,.08);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(127,240,196,.08);
   overflow:hidden;
   transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);
   transition:transform 1.15s cubic-bezier(.16,1,.3,1), box-shadow 1.15s cubic-bezier(.16,1,.3,1);
@@ -391,7 +416,7 @@ body.is-loading{ overflow:hidden; }
 }
 .window:hover{
   transform:perspective(1200px) rotateY(0) rotateX(0) translateZ(26px);
-  box-shadow:0 42px 96px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(110,168,255,.18);
+  box-shadow:0 42px 96px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(127,240,196,.18);
 }
 @media (prefers-reduced-motion: reduce){
   .window{ animation:none; }
@@ -511,7 +536,7 @@ body.is-loading{ overflow:hidden; }
   padding:30px 26px;
   border-radius:20px;
   position:relative;
-  background:rgba(22,24,41,.46);
+  background:rgba(16,22,18,.46);
   border:1px solid var(--border);
   box-shadow:0 30px 60px -36px rgba(0,0,0,.7);
   backdrop-filter:blur(18px);
@@ -532,7 +557,7 @@ body.is-loading{ overflow:hidden; }
 .ledger__row:hover,
 .ledger__row:focus-within{
   border-color:var(--accent-2);
-  box-shadow:0 34px 70px -34px rgba(0,0,0,.8), 0 0 0 1px rgba(110,168,255,.1);
+  box-shadow:0 34px 70px -34px rgba(0,0,0,.8), 0 0 0 1px rgba(127,240,196,.1);
   animation-play-state:paused;
 }
 .ledger__tags{ grid-column:1 / -1; }
@@ -645,7 +670,7 @@ body.is-loading{ overflow:hidden; }
   align-items:center;
   justify-content:center;
   gap:8px;
-  background:rgba(5,5,13,.6);
+  background:rgba(5,8,6,.6);
   backdrop-filter:blur(2px);
   color:var(--text);
   font-weight:600;
@@ -665,7 +690,7 @@ body.is-loading{ overflow:hidden; }
   border-radius:18px;
   border:5px solid #1b1e28;
   background:#1b1e28;
-  box-shadow:0 18px 40px -14px rgba(0,0,0,.9), 0 0 0 1px rgba(110,168,255,.12);
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.9), 0 0 0 1px rgba(127,240,196,.12);
   overflow:hidden;
   transition:transform .35s ease;
 }
@@ -752,7 +777,7 @@ body.is-loading{ overflow:hidden; }
   border-radius:50%;
   background:var(--surface);
   border:1px solid var(--accent-2);
-  box-shadow:0 0 0 4px var(--bg), 0 0 14px -4px rgba(110,168,255,.6);
+  box-shadow:0 0 0 4px var(--bg), 0 0 14px -4px rgba(127,240,196,.6);
   color:var(--accent-2);
   font-family:var(--mono);
   font-size:.76rem;
@@ -783,7 +808,7 @@ body.is-loading{ overflow:hidden; }
 
 .canal{
   --canal-color:var(--accent-2);
-  --canal-halo:rgba(110,168,255,.5);
+  --canal-halo:rgba(127,240,196,.5);
   position:relative;
   display:grid;
   grid-template-columns:auto 1fr;
@@ -791,7 +816,7 @@ body.is-loading{ overflow:hidden; }
   gap:6px 16px;
   padding:24px 22px;
   border-radius:20px;
-  background:rgba(22,24,41,.46);
+  background:rgba(16,22,18,.46);
   border:1px solid var(--border);
   /* El halo va poco desplazado y muy difuminado: envuelve la
      tarjeta en vez de caer como sombra, que es lo que la separa
@@ -816,7 +841,7 @@ body.is-loading{ overflow:hidden; }
 }
 .canal--tel{
   --canal-color:var(--accent-2);
-  --canal-halo:rgba(110,168,255,.5);
+  --canal-halo:rgba(127,240,196,.5);
   --flota-retraso:.8;
   --flota-ciclo:6.3s;
 }
@@ -1087,7 +1112,7 @@ body.is-loading{ overflow:hidden; }
     align-items:stretch;
     gap:0;
     padding:14px 24px 24px;
-    background:rgba(5,5,13,.97);
+    background:rgba(5,8,6,.97);
     backdrop-filter:blur(14px);
     border-bottom:1px solid var(--border);
     transform:translateY(-140%);
@@ -1176,7 +1201,7 @@ body.is-loading{ overflow:hidden; }
   flex-direction:column;
   align-items:center;
   padding:18px 10px calc(16px + env(safe-area-inset-bottom,0px));
-  background:rgba(7,7,16,.74);
+  background:rgba(6,10,8,.74);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border-right:1px solid var(--border-soft);
@@ -1243,7 +1268,7 @@ body.is-loading{ overflow:hidden; }
   z-index:55;
   display:flex; align-items:center; justify-content:space-between; gap:16px;
   padding:0 clamp(18px,4vw,44px);
-  background:rgba(5,5,13,.6);
+  background:rgba(5,8,6,.6);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid var(--border-soft);
@@ -1279,7 +1304,7 @@ html{ scroll-padding-top:78px; }
 /* ---------- paneles de cristal ---------- */
 .glass{
   position:relative;
-  background:linear-gradient(165deg, rgba(22,24,41,.62), rgba(12,13,26,.58));
+  background:linear-gradient(165deg, rgba(16,22,18,.62), rgba(8,12,10,.58));
   border:1px solid var(--border);
   border-radius:20px;
   backdrop-filter:blur(16px);
@@ -1324,8 +1349,8 @@ html{ scroll-padding-top:78px; }
 }
 .pill-estado--demo{
   color:var(--accent-2);
-  border-color:rgba(110,168,255,.4);
-  background:rgba(110,168,255,.09);
+  border-color:rgba(127,240,196,.4);
+  background:rgba(127,240,196,.09);
 }
 .pill-estado--demo::before{ background:var(--accent-2); box-shadow:0 0 8px var(--accent-2); }
 
@@ -1442,7 +1467,7 @@ html{ scroll-padding-top:78px; }
   border:1px solid var(--border);
   border-radius:20px;
   overflow:hidden;
-  background:linear-gradient(160deg, rgba(22,24,41,.72), rgba(9,9,18,.78) 72%);
+  background:linear-gradient(160deg, rgba(16,22,18,.72), rgba(6,10,8,.78) 72%);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   aspect-ratio:4/3;
@@ -1462,7 +1487,7 @@ html{ scroll-padding-top:78px; }
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--text);
-  background:rgba(5,5,13,.62);
+  background:rgba(5,8,6,.62);
   border:1px solid var(--border);
   border-radius:999px;
   padding:6px 12px;
@@ -1532,7 +1557,7 @@ html{ scroll-padding-top:78px; }
   transform:scale(1.045);
   transition:opacity .45s var(--ease-portal), transform .45s var(--ease-portal);
   pointer-events:none;
-  background:linear-gradient(160deg, rgba(21,23,38,.96), rgba(9,9,18,.97) 75%);
+  background:linear-gradient(160deg, rgba(14,20,16,.96), rgba(6,10,8,.97) 75%);
 }
 .pcard:hover .pcard__capa,
 .pcard:focus-within .pcard__capa{ opacity:1; transform:none; }
@@ -1544,7 +1569,7 @@ html{ scroll-padding-top:78px; }
 .mockwrap{ position:absolute; inset:0; display:grid; place-items:center; padding:9% 8% 7%; }
 .mock{ position:relative; width:100%; max-width:470px; }
 .mk-browser{
-  background:rgba(11,11,22,.92);
+  background:rgba(8,12,10,.92);
   border:1px solid var(--border);
   border-radius:14px;
   overflow:hidden;
@@ -1564,7 +1589,7 @@ html{ scroll-padding-top:78px; }
   font-family:var(--mono);
   font-size:.64rem;
   color:var(--text-faint);
-  background:rgba(5,5,13,.7);
+  background:rgba(5,8,6,.7);
   border-radius:6px;
   padding:4px 8px;
   white-space:nowrap;
@@ -1791,7 +1816,7 @@ body.is-bloqueado{ overflow:hidden; }
 .modal{
   width:min(1040px,100%);
   margin:auto 0;
-  background:linear-gradient(170deg, rgba(22,24,41,.94), rgba(9,9,18,.96));
+  background:linear-gradient(170deg, rgba(16,22,18,.94), rgba(6,10,8,.96));
   border:1px solid var(--border);
   border-radius:26px;
   overflow:hidden;
@@ -1819,7 +1844,7 @@ body.is-bloqueado{ overflow:hidden; }
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
-  background:rgba(5,5,13,.5);
+  background:rgba(5,8,6,.5);
 }
 .modal__url b{ color:var(--accent); font-weight:500; }
 .modal__x{
@@ -1837,7 +1862,7 @@ body.is-bloqueado{ overflow:hidden; }
 .modal__x:hover{ background:var(--accent); color:var(--bg); border-color:var(--accent); transform:rotate(90deg); }
 .galeria{
   position:relative;
-  background:linear-gradient(160deg, rgba(22,24,41,.7), rgba(9,9,18,.8) 75%);
+  background:linear-gradient(160deg, rgba(16,22,18,.7), rgba(6,10,8,.8) 75%);
   aspect-ratio:16/8.4;
   overflow:hidden;
 }
@@ -1858,7 +1883,7 @@ body.is-bloqueado{ overflow:hidden; }
   z-index:5;
   width:47px; height:47px;
   border-radius:50%;
-  background:rgba(7,7,16,.7);
+  background:rgba(6,10,8,.7);
   border:1px solid var(--border);
   display:grid; place-items:center;
   font-size:1.1rem;
@@ -1876,7 +1901,7 @@ body.is-bloqueado{ overflow:hidden; }
   font-family:var(--mono);
   font-size:.7rem;
   color:var(--text-dim);
-  background:rgba(7,7,16,.66);
+  background:rgba(6,10,8,.66);
   border:1px solid var(--border-soft);
   border-radius:999px;
   padding:5px 12px;
@@ -2124,7 +2149,7 @@ body.is-bloqueado{ overflow:hidden; }
   border:1px solid var(--border);
   border-radius:16px;
   padding:24px;
-  background:rgba(5,5,13,.6);
+  background:rgba(5,8,6,.6);
 }
 .need-out__label{
   font-family:var(--mono);
@@ -2220,7 +2245,7 @@ input[type=range]::-moz-range-thumb{
   padding:14px 16px;
   border:1px solid var(--border-soft);
   border-radius:14px;
-  background:rgba(5,5,13,.5);
+  background:rgba(5,8,6,.5);
   transition:border-color .25s ease, transform .25s var(--ease-portal);
 }
 .camino__canal:hover{ border-color:rgba(46,245,143,.5); transform:translateY(-2px); }
@@ -2386,17 +2411,24 @@ body.tiene-rail .hero{
   display:flex;
   align-items:center;
 }
-body.tiene-rail .hero__inner{
-  grid-template-columns:7fr 5fr;
-  align-items:start;
-  gap:clamp(32px,3vw,56px);
-  width:100%;
+/* Solo a partir de 1081: por debajo el hero va a una columna y esta regla,
+   sin media query, se comia los cortes de 980 y 1080. */
+@media (min-width:1081px){
+  body.tiene-rail .hero__inner{
+    grid-template-columns:7fr 5fr;
+    align-items:start;
+    gap:clamp(32px,3vw,56px);
+    width:100%;
+  }
 }
+body.tiene-rail .hero__inner{ width:100%; }
 /* El panel de código sale a sangre por el borde derecho: el cuadrante de
    arriba a la derecha dejaba de estar vacío. */
-body.tiene-rail .hero__window{
-  margin-right:calc(-1 * clamp(24px,3.4vw,72px));
-  margin-top:6px;
+@media (min-width:1081px){
+  body.tiene-rail .hero__window{
+    margin-right:calc(-1 * clamp(24px,3.4vw,72px));
+    margin-top:6px;
+  }
 }
 body.tiene-rail .hero__content{ min-width:0; }
 body.tiene-rail .hero__title{
@@ -2542,3 +2574,192 @@ input[type=range]::-moz-range-progress{ background:var(--accent); height:6px; bo
 /* La portada crece con la tarjeta: el marco estaba topado en 470px y a 1920
    dejaba la tarjeta medio vacía. */
 .pcard__visual .mock{ max-width:none; }
+
+/* =========================================================
+   PASADA DE LUZ
+   La estructura estaba bien pero la web salía apagada: fondo
+   azulado, verde plano sin brillo y paneles mates. Esto es
+   luz, no estructura.
+   ========================================================= */
+
+/* ---- 3 · el verde con brillo, no solo con color ---- */
+.hero__title .serif,
+.page-hero__titulo .serif,
+.titulo-mixto .serif,
+.section__title .serif{
+  text-shadow:0 0 26px rgba(46,245,143,.45), 0 0 60px rgba(46,245,143,.18);
+}
+.btn--primary{
+  box-shadow:0 0 0 1px rgba(46,245,143,.45),
+             0 18px 38px -12px rgba(46,245,143,.55),
+             0 0 34px -6px rgba(46,245,143,.45);
+}
+.btn--primary:hover{
+  box-shadow:0 0 0 1px rgba(46,245,143,.6),
+             0 22px 46px -10px rgba(46,245,143,.7),
+             0 0 48px -4px rgba(46,245,143,.6);
+}
+.filtros__pastilla{
+  box-shadow:0 0 28px -4px rgba(46,245,143,.65), 0 10px 24px -12px rgba(46,245,143,.5);
+}
+.rail__link.is-active,
+.rail__wa{ box-shadow:0 0 22px -6px rgba(46,245,143,.5); }
+
+/* ---- 4 · fuera el azul que venía de otra paleta ---- */
+.dot--red   { background:#3c4a42; }
+.dot--yellow{ background:#5a6f62; }
+.dot--green { background:var(--accent); }
+.eyebrow{
+  color:#8df0bc;
+  border-color:rgba(46,245,143,.26);
+  background:rgba(46,245,143,.07);
+}
+.pcard__sector,
+.modal__meta .mm{
+  color:#9cf0c6;
+  border-color:rgba(46,245,143,.28);
+  background:rgba(8,20,14,.72);
+}
+.c-num{ color:#d8ff8f; }
+.c-com{ color:#6d8578; }
+
+/* ---- 5 · cristal con brillo, no rectángulos mates ---- */
+.glass,
+.pcard__visual,
+.bento__caja,
+.hero__window .window,
+.galeria,
+.need,
+.panel-ancho,
+.svc{
+  background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.028));
+  border:1px solid rgba(190,255,120,.20);
+  box-shadow:0 36px 92px -28px rgba(0,0,0,.85),
+             0 0 60px -30px rgba(46,245,143,.45),
+             inset 0 1px 0 rgba(235,255,240,.14);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.hero__window .window{ border-color:rgba(46,245,143,.30); }
+
+/* ---- 6 · etiquetas mono en verde claro ---- */
+.label,
+.eyebrow--vivo,
+.filtros__cuenta,
+.bento__extra{ color:rgba(141,240,188,.75); }
+
+/* ---- 7 · densidad: ni un panel medio vacío ---- */
+.cta-final .eyebrow{ justify-self:start; width:max-content; }
+.cta-final{
+  background:linear-gradient(140deg,#5effb4,#2ef58f 58%,#12c87f);
+  box-shadow:0 30px 80px -30px rgba(46,245,143,.75), 0 0 70px -24px rgba(46,245,143,.5);
+}
+.svc-lista li{ position:relative; }
+.bento__caja{ padding:24px 26px; }
+
+/* ---- 8 · hero y proyectos ---- */
+body.tiene-rail .hero__title{
+  font-size:clamp(2.6rem,5.2vw,6.2rem);
+  letter-spacing:-.04em;
+}
+/* Mientras teclea, el código ya se intuye: nada de panel vacío. */
+.window__pila{ display:grid; min-width:0; }
+/* min-width:0 tambien en los hijos: sin esto el <pre> impone su linea mas
+   larga como ancho minimo y el panel se sale de la pantalla en movil. */
+.window__pila > *{ grid-area:1 / 1; min-width:0; }
+.window__code--fantasma{
+  opacity:.14;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+.window.is-done .window__code--fantasma,
+.window.is-running .window__code--fantasma{ opacity:0; }
+
+.pcard__visual{ transition:transform .4s var(--ease-portal), border-color .3s, box-shadow .4s; }
+.pcard:hover .pcard__visual,
+.pcard:focus-within .pcard__visual{
+  transform:translateY(-4px);
+  border-color:rgba(46,245,143,.55);
+  box-shadow:0 44px 100px -28px rgba(0,0,0,.9),
+             0 0 70px -18px rgba(46,245,143,.55),
+             inset 0 1px 0 rgba(235,255,240,.16);
+}
+/* La capa con la mini-UI se quedaba pegada al cerrar la ficha: el botón
+   recupera el foco y :focus-within la mantenía abierta. */
+.pcard:focus-within .pcard__capa{ opacity:0; transform:scale(1.045); }
+.pcard:hover .pcard__capa,
+.pcard:has(:focus-visible) .pcard__capa{ opacity:1; transform:none; }
+.pcard__capa{
+  background:linear-gradient(160deg, rgba(10,16,13,.94), rgba(5,9,7,.96) 75%);
+}
+/* La mini-UI dibujada vive sobre fondo oscuro: sin esto se lee apagada. */
+.pcard__capa .mock,
+.galeria .mock{ filter:brightness(1.22) saturate(1.1); }
+
+/* La portada manda en la ficha: 88% del escenario y resplandor detrás. */
+.galeria .mockwrap{ padding:4% 5%; }
+@media (min-width:901px){ .galeria .mock{ max-width:none; } }
+.galeria::before{
+  content:"";
+  position:absolute; inset:8% 10%;
+  z-index:0;
+  background:radial-gradient(60% 60% at 50% 50%, rgba(46,245,143,.22), transparent 70%);
+  filter:blur(40px);
+  pointer-events:none;
+}
+
+/* ---- velos locales: texto gris nunca sobre la cresta ---- */
+.split-head,
+.page-hero__side,
+.bento__caja,
+.cta-final{ position:relative; z-index:1; }
+.hero__content::before{
+  content:"";
+  position:absolute; inset:-14vh -22vw -10vh -18vw;
+  z-index:-1;
+  background:radial-gradient(ellipse at 32% 50%, rgba(4,7,5,.82) 0%, rgba(4,7,5,.45) 42%, transparent 72%);
+  pointer-events:none;
+}
+
+/* ---- micro-visuales del bento: el hueco se llena con el propio dato ---- */
+/* Sin hueco interior: el contenido se centra y el aire queda repartido
+   arriba y abajo, no en un agujero en medio. */
+.bento__caja{ justify-content:center; gap:12px; min-height:150px; }
+.medidor{ display:grid; gap:7px; }
+.medidor__fila{
+  display:grid;
+  grid-template-columns:44px 1fr auto;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:.62rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+}
+.medidor__via{ height:6px; border-radius:99px; background:rgba(235,255,240,.07); overflow:hidden; }
+.medidor__via i{ display:block; height:100%; background:rgba(235,255,240,.22); border-radius:99px; }
+.medidor__fila--vivo{ color:var(--accent); }
+.medidor__fila--vivo i{ background:var(--accent); box-shadow:0 0 14px -2px var(--accent); }
+.puntos{ display:flex; flex-wrap:wrap; gap:12px; }
+.puntos__g{ display:grid; grid-template-columns:repeat(3,6px); gap:5px; }
+.puntos__g i{ width:6px; height:6px; border-radius:50%; background:rgba(46,245,143,.45); }
+.puntos--grande .puntos__g{ grid-template-columns:repeat(3,11px); gap:8px; }
+.puntos--grande i{ width:11px; height:11px; background:var(--accent); box-shadow:0 0 14px -3px var(--accent); }
+.puntos--grande i.es-demo{ background:none; border:1px solid rgba(46,245,143,.55); box-shadow:none; }
+
+/* ---- servicios: la numeración manda ---- */
+.svc__num,
+.svc > .mono-num{ font-size:1.4rem; }
+
+/* Las cajas sin micro-visual llenan con tipografía: la cifra es el visual. */
+.bento__caja:not(:has(.medidor)):not(:has(.puntos)) .bento__cifra{
+  font-size:clamp(2.6rem,5.2vw,4.4rem);
+  margin-bottom:4px;
+}
+
+/* En móvil el hero no se centra verticalmente: al entrar la fuente, el
+   bloque entero se recolocaba y arrastraba el párrafo ya pintado (CLS). */
+@media (max-width:1080px){
+  body.tiene-rail .hero{ align-items:flex-start; min-height:0; }
+}
