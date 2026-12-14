@@ -95,7 +95,7 @@ Rechazado explícitamente: el tema oscuro con acento neón único y bordes con r
 
 **Key Characteristics:**
 - Fondo de cintas de luz en canvas WebGL: hebras finas en el verde de marca que fluyen y se desplazan con el scroll, por detrás de toda la página.
-- Titulares en Unbounded, mayúsculas, a escala de cartel.
+- Titulares en Unbounded a escala de cartel, en caja mixta (la caja alta se quedó en las microetiquetas).
 - Contador de carga 0→100 antes de revelar la página.
 - Componentes reales (proyecto.js, mockups de navegador/móvil) como prueba, no decoración.
 
@@ -149,19 +149,34 @@ escritorio ensancha su columna de la rejilla, estrechando la ventana de codigo.
 fuente del sistema con `size-adjust:101.1%` para que ocupe exactamente lo mismo que
 Hanken Grotesk. Sin él, el texto se dibuja más estrecho hasta que carga la fuente real
 y al entrar cambia de líneas, empujando todo lo de abajo (CLS de 0,22).
+**Accent Font:** Newsreader itálica (solo la palabra clave de un titular)
+
+Entra el 14 dic 2026 con el prototipo aprobado. Un titular puede partirse en dos voces:
+Unbounded para la frase y Newsreader itálica en verde para **una sola palabra o sintagma**
+(`.serif`), el que carga el significado — «Trabajo real, *en producción.*». Es un acento, no
+una segunda tipografía de uso general: nunca en párrafos, botones, etiquetas ni en dos
+sitios del mismo titular. En las páginas con raíl el titular va en caja mixta, no en
+mayúsculas, porque la itálica no existe en versalitas y el contraste se pierde.
+
 **Label/Mono Font:** JetBrains Mono
 
 **Character:** Unbounded aporta el peso de cartel de conferencia — geométrica, sin remates, mayúsculas por defecto en los titulares. Hanken Grotesk lleva el cuerpo con una lectura neutra y cálida. JetBrains Mono queda reservado a código real y etiquetas técnicas, nunca como decoración de "aire tech".
 
 ### Hierarchy
-- **Display** (800, `clamp(2.4rem, 5.6vw, 4.4rem)`, 1.05): titular del hero, en mayúsculas.
-- **Headline** (800, `clamp(1.8rem, 4vw, 2.9rem)`, 1.08): títulos de sección, en mayúsculas.
+- **Display** (800, `clamp(2.4rem, 5.6vw, 4.4rem)`, 1.05): titular del hero, en caja mixta.
+- **Headline** (800, `clamp(1.8rem, 4vw, 2.9rem)`, 1.08): títulos de sección, en caja mixta.
 - **Title** (700-800, `1.1–1.9rem`): títulos de tarjeta de servicio y de proyecto.
 - **Body** (400, 1rem, 1.65): párrafos; medida cómoda, sin justificar.
 - **Label** (500, `.74–.86rem`, tracking `.08–.14em`, mayúsculas): navegación, etiquetas de sección, contador de carga.
+- **Micro-label** (500, `.58–.72rem`, tracking `.07–.18em`, mayúsculas): escalón que entra
+  con el raíl el 14 dic 2026. Etiquetas de los destinos del raíl (`.58rem`), pastillas de
+  estado y sectores (`.62rem`), chip de estado y meta de la ficha (`.66rem`), contadores y
+  pestañas (`.7rem`), filtros (`.78rem`). Por debajo de `.58rem` no se baja.
+- **Card title** (700, `clamp(1.4rem, 2.5vw, 1.85rem)`) y **Modal title**
+  (700, `clamp(2rem, 5vw, 3.3rem)`): títulos de la capa del portal, en caja mixta.
 
 ### Named Rules
-**The Uppercase-For-Weight Rule.** Las mayúsculas se reservan para titulares y etiquetas cortas; el cuerpo de texto siempre va en minúsculas para no fatigar la lectura.
+**The Uppercase-For-Weight Rule.** Desde la tipografía híbrida, las mayúsculas **ya no son de los titulares**: se reservan para etiquetas cortas, navegación y monoespaciado. Un titular en caja alta no admite la palabra en Newsreader itálica, que es la que marca el acento, así que los titulares van en caja mixta y el peso lo pone el tamaño.
 
 ## Layout
 
@@ -181,6 +196,27 @@ Sistema mixto: superficies mayormente planas sobre el fondo, con profundidad rea
 ## Shapes
 
 Esquinas discretas y consistentes: `3px` en botones, entradas y contenedores estándar; `4px` en tarjetas y el formulario. Sin esquinas muy redondeadas ni esquinas a cero; el badge de disponibilidad y las etiquetas (`tags`) usan cápsula completa (`100px`) como único elemento circular del sistema, junto al sello de la línea de tiempo. Las tarjetas flotantes de servicios (`.ledger__row`) son la única excepción deliberada: usan `20px` (`rounded.lg`), un radio más generoso propio de su tratamiento de cristal esmerilado, para diferenciarse visualmente de las tarjetas planas estándar.
+
+**Escala redonda del portal (14 dic 2026).** El prototipo aprobado no tiene una sola esquina
+viva, así que la capa nueva añade su propia escala y los botones pasan a cápsula en toda la
+web:
+
+| Valor | Dónde |
+|---|---|
+| `999px` | botones, pastillas de estado, filtros, etiquetas, flechas |
+| `30px` | bloque CTA final |
+| `26px` | ficha en modal |
+| `20px` | paneles de cristal, tarjeta de proyecto y su visual |
+| `15px` / `13px` | destinos del raíl y su isotipo |
+| `12px` / `11px` / `9px` | chapa pequeña |
+
+También se recortaron los pesos de fuente pedidos a Google: Unbounded baja de seis pesos
+a tres (600, 700, 800) y Hanken Grotesk de cinco a cuatro. Los demás no los usa ninguna
+regla y eran bytes bloqueando el primer pintado.
+
+Los radios de dentro de las maquetas mini-UI (`9–14px` en `.mk-*`) **no son escala de
+kordev**: imitan la interfaz del producto del cliente que están retratando. No usarlos
+fuera de una maqueta ni añadirlos a los componentes de kordev.
 
 ## Components
 
@@ -260,6 +296,91 @@ pestaña pierde el foco y con `prefers-reduced-motion` se pinta un solo fotogram
 se lee una vez por frame dentro del `requestAnimationFrame`, sin listener. Sin WebGL, el
 canvas se queda con el fondo liso de `--bg` y la página funciona igual.
 
+### Raíl lateral y barra superior (navegación del sitio)
+Desde el 14 dic 2026 la navegación vive en un raíl fijo de 92px a la izquierda (isotipo
+arriba, seis destinos con icono y etiqueta, WhatsApp abajo) con una barra superior de 62px
+que lleva el lockup, el estado del taller y el CTA. El destino activo va en pastilla verde
+con `aria-current="page"`. Por debajo de 760px el raíl se convierte en barra inferior fija
+y la barra superior se queda solo con el lockup y el CTA. El desplazamiento del documento
+lo da `body.tiene-rail` (padding), no un margen en `main`: así funciona igual en las
+páginas que tienen `<main>` y en las que no. La cabecera `.nav` anterior sigue en el CSS
+para las páginas legales, pero queda oculta en cuanto el `body` lleva `tiene-rail`.
+
+### Panel de cristal (`.glass` / `.spot`)
+Superficie translúcida con desenfoque, borde fino y sombra profunda; con `.spot` añade un
+borde luminoso que sigue al cursor (radial enmascarado, solo en punteros finos). Es el
+contenedor por defecto de las piezas del prototipo: ficha, maquetas, bloques de datos.
+
+### Tarjeta de proyecto: captura real delante, maqueta detrás
+La cara de cada tarjeta es la **captura real de la web publicada** del cliente, recortada
+por arriba (`object-position:top`) dentro de la ventana de navegador con su dominio, y con
+la captura de móvil asomando en la esquina. Healthy Way, al ser una app, muestra sus tres
+pantallas reales en el componente `.phones`.
+
+Al pasar el ratón la tarjeta gira apenas en 3D y la cara cambia a una **maqueta mini-UI**
+dibujada en HTML: franjas horarias, catálogo, configurador o QR. Ese es el reparto —
+delante la prueba de que existe, detrás lo que hace por dentro. La maqueta nunca sustituye
+a la captura en la cara principal: un proyecto sin captura real no entra en la rejilla.
+
+### Portada: centro de mando, no índice repetido
+Desde que Servicios, Sobre mí y Contacto son páginas de verdad, la portada **no
+vuelve a contar lo mismo**: de cada una deja un resumen corto que enlaza a la
+página entera. Lo único que la portada cuenta a fondo son los tres proyectos en
+producción, porque ahí el texto es suyo y no se repite en ninguna otra parte.
+
+El **bento de datos** (`.bento`) es la pieza nueva: cinco cajas con cifras que
+salen de los propios proyectos (47 MB → 4,7 MB, 0 €, 27 modelos con 3 plantillas,
+3 webs en producción). Regla dura: **si una cifra no se puede señalar en un
+proyecto, no entra en el bento.** Nada de métricas de marketing.
+
+La **tira de stack** (`.tira-stack`) sustituye al listado largo, que vive en
+Sobre mí. El haz de luz del fondo baja a 0,42 también en la portada
+(`data-suave`): desde que hay texto de arriba abajo, el hero dejó de ser el único
+sitio donde mirar.
+
+### Páginas interiores: un público por página
+La decisión que ordena el contenido: **los dos públicos (clientes y equipos que
+contratan) nunca comparten bloque.** Inicio y Proyectos valen como prueba técnica
+para los dos; Servicios y las landings hablan solo a clientes; Sobre mí habla solo
+de contratación; y Contacto parte en dos caminos (`.caminos`) con mensajes de
+WhatsApp distintos: presupuesto en el camino de cliente, oferta de trabajo en el
+otro. El raíl, la barra y el botón flotante son cromo de todo el sitio, así que su
+saludo es neutro: «Te escribo desde tu web», sin dar por hecho a qué vienes.
+
+**Cabecera de página interior:** `.page-hero` (titular mixto con una palabra en
+Newsreader + párrafo lateral) y, dentro, `.split-head` para las secciones de
+segundo nivel. El orden de encabezados baja de uno en uno: h1 de página, h2 por
+bloque, h3 dentro del bloque. Las tarjetas de servicio son h2, no h3.
+
+**Peso.** Las capturas de móvil se sirven a 240px y las de la app a 280px en la tarjeta
+(`srcset`), no a tamaño completo: en la maqueta ocupan poco más de 100px de ancho. La
+versión grande solo se descarga dentro de la ficha.
+
+**El color de dentro es del cliente, no de kordev.** El acento de cada maqueta
+(`--acento-cliente`) es el color de marca real medido en el CSS de esa web: Wall Burger
+`#d89a2b`, The Factory Phone `#ff6b00`, Tapisol `#f5b301`. Healthy Way, al ser demo propia,
+conserva su lima `#a3e635`. Ese color **nunca sale de la maqueta**: el raíl, los filtros,
+los botones y los bordes siguen en verde kordev. Antes de usar uno nuevo, comprobar que
+tiene al menos 4,5:1 sobre el fondo oscuro de la maqueta.
+
+### Filtros con pastilla deslizante
+Grupo de botones en una cápsula; la pastilla verde se mueve con `transform` hasta el botón
+activo y el contador (`04 proyectos`) se actualiza en `aria-live`. Por debajo de 760px la
+pastilla desaparece y el botón activo se pinta directamente: con los botones en dos filas,
+una pastilla que se desplaza en horizontal miente.
+
+### Ficha de proyecto en modal con URL compartible
+Abrir una tarjeta empuja `/proyectos?proyecto=slug` al historial: la ficha se puede enlazar
+y compartir, el botón atrás la cierra y entrar con esa URL la abre directamente. Cierra con
+la X, con Escape y pulsando fuera; el foco vuelve a la tarjeta de origen. Dentro: galería
+con pestañas y flechas, descripción, bloque `// El reto` y stack. Por debajo de 560px la
+maqueta pasa a flujo normal y las flechas desaparecen — se navega con las pestañas, porque
+flotando encima se comían el titular de la maqueta.
+
+### CTA final lima
+Bloque verde a todo ancho con el `{ }` gigante en marca de agua, texto oscuro y botón
+`.btn--dark`. Cierra cada página. Es el único sitio donde el verde es fondo y no acento.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -267,9 +388,12 @@ canvas se queda con el fondo liso de `--bg` y la página funciona igual.
 - **Do** usar Unbounded en mayúsculas solo para titulares y etiquetas cortas; el cuerpo siempre en minúsculas.
 - **Do** dar sombra y perspectiva solo a los elementos "objeto" (ventana de código, mockups); el resto de la interfaz va plano.
 - **Do** respetar `prefers-reduced-motion` en el fondo, el contador de carga y la animación de `proyecto.js`.
+- **Do** atenuar el fondo con `data-suave` en el `<canvas>` de las páginas con texto de arriba abajo: el haz a intensidad completa está pensado para el hero de la portada, no para una rejilla de tarjetas.
 
 ### Don't:
 - **Don't** volver al trío verde/cian/violeta neón de la dirección anterior ni al horizonte de rejilla en perspectiva.
 - **Don't** usar tarjetas de icono+título+texto del mismo tamaño como estructura de página.
 - **Don't** añadir un kicker o eyebrow encima de un titular nuevo.
+- **Don't** sacar el color de marca de un cliente fuera de su maqueta, ni teñir con él un botón, un borde o un enlace de kordev.
+- **Don't** poner dos palabras en Newsreader itálica en el mismo titular: deja de ser un acento y pasa a ser un segundo tipo de letra.
 - **Don't** usar sombras duras con offset (`box-shadow` sin difuminado); la única sombra dura del sistema es decorativa dentro de `proyecto.js`, no un patrón a repetir.

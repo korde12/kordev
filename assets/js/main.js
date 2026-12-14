@@ -23,11 +23,20 @@ const CONFIG = {
   const loader = document.getElementById('loader');
   const count = document.getElementById('loaderCount');
 
+  // El contador es la entrada al sitio, no un peaje en cada clic del raíl:
+  // se ve una vez por visita y el resto de la sesión se salta.
+  let yaEntro = false;
+  try { yaEntro = sessionStorage.getItem('kordevVisto') === '1'; } catch (e) { /* modo privado */ }
+
   // --- Contador de carga ---
   if (loader && count) {
-    if (reducido) {
+    if (reducido || yaEntro) {
+      // Sin fundido: la pantalla ya se vio al entrar y un parpadeo de .6s en
+      // cada clic del raíl se nota más que el propio contador.
+      loader.style.transition = 'none';
       loader.classList.add('is-done');
     } else {
+      try { sessionStorage.setItem('kordevVisto', '1'); } catch (e) { /* modo privado */ }
       document.body.classList.add('is-loading');
       let n = 0;
       const total = 100;
@@ -74,6 +83,7 @@ uniform vec3  uCore;
 uniform vec3  uBg;
 uniform float uSpeed;
 uniform float uScrollInfluence;
+uniform float uFuerza;
 
 const int STRANDS = __HEBRAS__;
 
@@ -153,6 +163,10 @@ void main(){
   hot  += 0.60 * exp(-dFocus * 8.0);
   body += 0.30 * exp(-dFocus * 5.0);
 
+  // Paginas interiores: el texto llega a todas las alturas del viewport, asi
+  // que el haz baja de intensidad para no comerse los parrafos.
+  glow *= uFuerza; hot *= uFuerza; body *= uFuerza;
+
   // Halo ancho azul-violeta: conserva el ambiente de la nebulosa anterior
   float ambiente = exp(-dFocus * 1.9) * 0.085
                  + exp(-length(uv - vec2(-0.7, 0.3)) * 2.1) * 0.045;
@@ -217,6 +231,8 @@ void main(){
   gl.uniform3fv(u('uBg'),      rgb('#05050d'));   // --bg
   gl.uniform1f(u('uSpeed'), 1.0);
   gl.uniform1f(u('uScrollInfluence'), 1.0);
+  // data-suave en el <canvas> de las paginas con texto de arriba abajo
+  gl.uniform1f(u('uFuerza'), canvas.dataset.suave !== undefined ? 0.42 : 1.0);
 
   let w = 0, h = 0;
   const medir = () => {
@@ -273,6 +289,10 @@ void main(){
 (function aplicarContacto() {
   const waBase = `https://wa.me/${CONFIG.whatsapp}`;
   const saludo = encodeURIComponent('¡Hola Marco! Te escribo desde tu web, me gustaría pedirte presupuesto para un proyecto.');
+  // El raíl y la barra superior están en todas las páginas, también en las
+  // que hablan a empresas que contratan: ahí el saludo no puede dar por
+  // hecho que quien escribe viene a pedir presupuesto.
+  const saludoNeutro = encodeURIComponent('¡Hola Marco! Te escribo desde tu web.');
 
   const set = (id, attr, value) => {
     const el = document.getElementById(id);
@@ -284,8 +304,14 @@ void main(){
   };
 
   set('waLink', 'href', `${waBase}?text=${saludo}`);
-  set('fabWa', 'href', `${waBase}?text=${saludo}`);
-  set('navWaLink', 'href', `${waBase}?text=${saludo}`);
+  set('fabWa', 'href', `${waBase}?text=${saludoNeutro}`);
+  set('navWaLink', 'href', `${waBase}?text=${saludoNeutro}`);
+  set('railWa', 'href', `${waBase}?text=${saludoNeutro}`);
+  // Contacto: los dos caminos no se mezclan. El de ofertas de trabajo abre el
+  // mensaje hablando de trabajo, nunca de presupuesto.
+  const saludoEmpleo = encodeURIComponent('¡Hola Marco! Te escribo desde tu web por una oferta de trabajo.');
+  set('waClienteBtn', 'href', `${waBase}?text=${saludo}`);
+  set('waEmpleo', 'href', `${waBase}?text=${saludoEmpleo}`);
   set('mailLink', 'href', `mailto:${CONFIG.email}`);
   set('callLink', 'href', `tel:+${CONFIG.whatsapp}`);
 
@@ -307,11 +333,14 @@ void main(){
 
   const onScroll = () => {
     const y = window.scrollY;
-    nav.classList.toggle('is-scrolled', y > 20);
+    if (nav) nav.classList.toggle('is-scrolled', y > 20);
     if (fab) fab.classList.toggle('is-visible', y > 600);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Las páginas con raíl lateral no llevan cabecera desplegable.
+  if (!toggle || !links) return;
 
   const cerrarMenu = () => {
     links.classList.remove('is-open');
@@ -440,4 +469,44 @@ void main(){
   } else {
     comenzar();
   }
+})();
+
+
+/* ============================================================
+   SELECTOR «¿POR DÓNDE EMPIEZO?» (solo en /servicios)
+   ============================================================ */
+(function selectorNecesidad() {
+  const rango = document.getElementById('needRango');
+  if (!rango) return;
+
+  const OPCIONES = [
+    ['Una página web a medida',
+     'Si tu negocio no sale en Google o lo que sale es una ficha vacía, lo primero es tener algo tuyo: diseño propio, textos cuidados y carga rápida.',
+     '/diseno-web-lebrija'],
+    ['Una landing con reservas o citas',
+     'Visitas ya tienes, lo que falta es que den el paso. Una página con un solo objetivo: que te llamen, te reserven mesa o te pidan presupuesto.',
+     '/paginas-web-para-restaurantes'],
+    ['Una tienda online',
+     'Catálogo, carrito, pago con tarjeta y avisos automáticos por email, con un panel desde el que llevas tú los productos y los precios.',
+     '/tiendas-online-lebrija'],
+    ['Mantenimiento y mejoras',
+     'Si ya tienes web, la reviso, la acelero y la actualizo. Primero mido qué falla y te digo qué merece la pena tocar y qué no.',
+     '/contacto']
+  ];
+
+  const titulo = document.getElementById('needTitle');
+  const texto = document.getElementById('needTexto');
+  const cta = document.getElementById('needCta');
+
+  const pintar = () => {
+    const i = Number(rango.value);
+    const [t, p, href] = OPCIONES[i];
+    titulo.textContent = t;
+    texto.textContent = p;
+    cta.setAttribute('href', href);
+    rango.style.setProperty('--relleno', (i / (OPCIONES.length - 1)) * 100 + '%');
+  };
+
+  rango.addEventListener('input', pintar);
+  pintar();
 })();

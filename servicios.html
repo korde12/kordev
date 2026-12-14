@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Servicios — kordev | Webs, tiendas online y mantenimiento en Lebrija</title>
+<meta name="description" content="Qué hago para negocios de Lebrija y Sevilla: páginas web a medida, tiendas online, landings con reservas y mantenimiento. Presupuesto cerrado y primera consulta gratis.">
+<meta name="theme-color" content="#05050c">
+<meta name="author" content="Marco Cordero">
+<link rel="canonical" href="https://www.kordev.es/servicios">
+
+<!-- Open Graph / redes sociales y WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="kordev">
+<meta property="og:url" content="https://www.kordev.es/servicios">
+<meta property="og:title" content="Servicios — kordev | Lo que hago para tu negocio">
+<meta property="og:description" content="Páginas web a medida, tiendas online, landings con reservas y mantenimiento. Presupuesto cerrado, sin letra pequeña.">
+<meta property="og:image" content="https://www.kordev.es/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body class="tiene-rail">
+
+<!-- ============ MARCA (sprite reutilizable) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="marcaKordev" viewBox="0 0 128 114">
+    <g fill="none" stroke="currentColor">
+      <path stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="4" d="M34 6.5H94A14.5 14.5 0 0 1 108.5 21V38C108.5 48 114 49 120 57C114 65 108.5 66 108.5 76V93A14.5 14.5 0 0 1 94 107.5H34A14.5 14.5 0 0 1 19.5 93V76C19.5 66 14 65 8 57C14 49 19.5 48 19.5 38V21A14.5 14.5 0 0 1 34 6.5Z"/>
+      <path stroke-width="15" stroke-linejoin="round" stroke-linecap="butt" d="M68 21.5C80 29 80 47 51 56.5C80 66 80 84 69 92.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__mark"><use href="#marcaKordev"/></svg>
+  <span class="loader__count" id="loaderCount">0</span>
+  <span class="loader__label">Cargando kordev</span>
+</div>
+
+<!-- ============ FONDO: CINTAS DE LUZ ============ -->
+<canvas class="fondo" id="fondo" data-suave aria-hidden="true"></canvas>
+
+<!-- ============ RAÍL LATERAL ============ -->
+<aside class="rail" aria-label="Navegación principal">
+  <a class="rail__iso" href="/" aria-label="kordev, ir al inicio">
+    <svg aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
+  </a>
+  <nav class="rail__nav">
+    <a class="rail__link" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>Inicio</a>
+    <a class="rail__link" href="/proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Proyectos</a>
+    <a class="rail__link is-active" href="/servicios" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Servicios</a>
+    <a class="rail__link" href="/sobre-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>Sobre mí</a>
+    <a class="rail__link" href="/tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/></svg>Ebooks</a>
+    <a class="rail__link" href="/contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Contacto</a>
+  </nav>
+  <div class="rail__foot">
+    <a class="rail__wa" id="railWa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+      Escríbeme
+    </a>
+  </div>
+</aside>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="topbar">
+  <a class="logo" href="/" aria-label="kordev, ir al inicio">
+    <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
+    <span class="logo__word">kordev</span>
+  </a>
+  <div class="topbar__right">
+    <span class="estado">Presupuesto gratis</span>
+    <a class="btn btn--sm btn--primary" id="navWaLink" href="#" target="_blank" rel="noopener">Escríbeme</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="page-hero">
+      <div>
+        <span class="eyebrow eyebrow--vivo"><b>02</b> // Servicios</span>
+        <h1 class="page-hero__titulo">Lo que hago<br><span class="serif">para tu negocio.</span></h1>
+      </div>
+      <p class="page-hero__side">Trabajo como freelance para negocios de Lebrija y la provincia de Sevilla: diseño, desarrollo, publico y me quedo para el mantenimiento. <strong>La primera consulta y el presupuesto son gratis</strong>, y si tu proyecto no encaja te lo digo desde el principio.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc glass reveal">
+        <span class="svc__n">/ 01</span>
+        <h2>Páginas web a medida</h2>
+        <p>Webs corporativas y de presentación con diseño propio, textos cuidados y una velocidad de carga que se nota.</p>
+        <ul><li>Diseño exclusivo para tu marca</li><li>Adaptada a móvil y tablet</li><li>Formularios y contacto directo</li></ul>
+      </article>
+      <article class="svc glass reveal">
+        <span class="svc__n">/ 02</span>
+        <h2>Tiendas online</h2>
+        <p>E-commerce completo: catálogo, carrito, pagos con tarjeta, cuentas de usuario y avisos por email automáticos.</p>
+        <ul><li>Pagos seguros con Stripe</li><li>Panel para gestionar productos</li><li>Pedidos y emails automáticos</li></ul>
+      </article>
+      <article class="svc glass reveal">
+        <span class="svc__n">/ 03</span>
+        <h2>Landings y reservas</h2>
+        <p>Páginas pensadas para una sola cosa: que te llamen, te reserven mesa o te pidan presupuesto.</p>
+        <ul><li>Sistema de reservas o citas</li><li>Botón de WhatsApp directo</li><li>Enfocadas a convertir</li></ul>
+      </article>
+      <article class="svc glass reveal">
+        <span class="svc__n">/ 04</span>
+        <h2>Mantenimiento y mejoras</h2>
+        <p>¿Ya tienes web? La reviso, la acelero, la actualizo y me encargo de que siga funcionando.</p>
+        <ul><li>Optimización de velocidad y SEO</li><li>Cambios y nuevas secciones</li><li>Copias de seguridad y soporte</li></ul>
+      </article>
+    </div>
+
+    <section class="need glass reveal" aria-labelledby="needTitulo">
+      <div class="need-grid">
+        <div>
+          <span class="eyebrow eyebrow--vivo">// ¿Por dónde empiezo?</span>
+          <h2 id="needTitulo">Mueve la barra hasta <span class="serif">lo que te hace falta.</span></h2>
+          <p>No todos los negocios necesitan lo mismo. Dime dónde estás y te digo por dónde empezaría yo.</p>
+          <input type="range" id="needRango" min="0" max="3" step="1" value="0" style="--relleno:0%" aria-label="Qué necesita tu negocio">
+          <div class="range-labels"><span>Que me encuentren</span><span>Que me llamen</span><span>Vender online</span><span>Ya tengo web</span></div>
+        </div>
+        <div class="need-out" aria-live="polite">
+          <span class="need-out__label">Yo empezaría por</span>
+          <h3 class="need-out__titulo" id="needTitle">Una página web a medida</h3>
+          <p id="needTexto">Si tu negocio no sale en Google o lo que sale es una ficha vacía, lo primero es tener algo tuyo: diseño propio, textos cuidados y carga rápida.</p>
+          <a class="btn btn--sm btn--primary" id="needCta" href="/diseno-web-lebrija">Ver el detalle →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="procesoTitulo">
+      <div class="split-head">
+        <div>
+          <span class="eyebrow eyebrow--vivo">// Cómo trabajo</span>
+          <h2 class="titulo-mixto" id="procesoTitulo">Un proceso <span class="serif">sin sorpresas.</span></h2>
+        </div>
+        <p>Tú me cuentas, yo me encargo del resto. Cuatro pasos, precio cerrado antes de empezar y avances que puedes ver por el camino.</p>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__seal">01</span>
+          <div class="timeline__body"><h3>Hablamos</h3><p>Una llamada o un café para entender tu negocio, qué necesitas y a quién te diriges. Sin compromiso.</p></div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__seal">02</span>
+          <div class="timeline__body"><h3>Presupuesto cerrado</h3><p>Te paso una propuesta con lo que incluye, el precio final y los plazos. Sin letra pequeña.</p></div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__seal">03</span>
+          <div class="timeline__body"><h3>Diseño y desarrollo</h3><p>Creo la web y te voy enseñando avances para que puedas opinar y ajustar sobre la marcha.</p></div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__seal">04</span>
+          <div class="timeline__body"><h3>Lanzamiento y soporte</h3><p>Publicamos, la dejo optimizada para Google y me quedo disponible para cualquier cambio.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <p class="enlaces-pie">¿Quieres el detalle de uno en concreto? Te lo cuento entero en <a href="/diseno-web-lebrija">diseño web en Lebrija</a>, <a href="/tiendas-online-lebrija">tiendas online en Lebrija</a> y <a href="/paginas-web-para-restaurantes">páginas web para restaurantes</a>.</p>
+
+    <div class="cta-final reveal">
+      <span class="eyebrow eyebrow--vivo">// Hablamos</span>
+      <h2 class="cta-final__titulo">Cuéntame qué vendes y <span class="serif">a quién.</span></h2>
+      <p>Con eso ya te puedo decir qué necesitas, cuánto cuesta y en cuánto tiempo lo tienes. Sin compromiso.</p>
+      <a class="btn btn--dark" href="/contacto">Pedir presupuesto →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="/" class="logo" aria-label="kordev, ir al inicio">
+      <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#marcaKordev"/></svg>
+      <span class="logo__word">kordev</span>
+    </a>
+    <p class="footer__text">Desarrollo web a medida en Lebrija · Sevilla</p>
+    <p class="footer__copy">© <span id="year">2026</span> Marco Cordero <span class="footer__sign">// diseñado y programado, sin plantillas</span></p>
+  </div>
+</footer>
+
+<!-- ============ FICHA DE PROYECTO (modal) ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
+  <div class="modal" id="modalCaja"></div>
+</div>
+
+<!-- Botón flotante WhatsApp -->
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.15c-.24.68-1.42 1.31-1.95 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.74-2.12 1-2.41c.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.24.57.81 1.98.88 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.69-.81.88-1.09.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<!-- Migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.kordev.es/" },
+    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.kordev.es/servicios" }
+  ]
+}
+</script>
+
+<script src="assets/js/main.js?v=20261214a"></script>
+</body>
+</html>

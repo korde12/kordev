@@ -40,6 +40,11 @@
         "rule": "design-system-font-size",
         "value": "3.4rem",
         "createdAt": "2026-10-27T12:27:03.976Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "newsreader",
+        "createdAt": "2026-12-14T18:52:29.767Z"
       }
     ]
   }
