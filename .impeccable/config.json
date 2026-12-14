@@ -45,6 +45,16 @@
         "rule": "design-system-font",
         "value": "newsreader",
         "createdAt": "2026-12-14T18:52:29.767Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unbounded fallback",
+        "createdAt": "2026-12-14T22:19:34.267Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mono fallback",
+        "createdAt": "2026-12-14T22:19:34.361Z"
       }
     ]
   }
