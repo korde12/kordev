@@ -103,8 +103,39 @@ const PROYECTOS = [
     ]
   },
   {
-    slug: 'healthy-way',
+    slug: 'silvia-maison',
     num: '04',
+    titulo: 'Silvia Maison',
+    sector: 'Moda',
+    tipo: 'Tienda online',
+    cat: 'tiendas',
+    estado: 'En producción',
+    acento: '#e16f5b',               // su rojo real (#8a2a19) subido de luz para fondo oscuro
+    glow: 'rgba(225,111,91,.15)',
+    dominio: 'silviamaison.es',
+    url: 'https://silviamaison.es',
+    portada: 'silviamaison',
+    alt: 'Portada real de silviamaison.es, la tienda de ropa de mujer',
+    corto: 'Tienda de ropa de mujer con catálogo propio, pago con tarjeta y un panel desde el que ella sube cada prenda.',
+    desc: 'Tienda de ropa de mujer en Lebrija. Catálogo con tallas y colores, carrito, pago con tarjeta y correos automáticos de pedido y de devolución, todo con su propia identidad.',
+    reto: 'Vende por directos y el catálogo cambia cada semana, así que no podía depender de mí para subir prendas. El panel es privado y se entra con la cuenta de Google de la tienda: sin contraseña que recordar ni que se pueda filtrar. Desde ahí sube la prenda con sus fotos, tallas y colores, y gestiona la devolución de un pedido sin tocar código.',
+    feats: [
+      'Catálogo con tallas, colores y buscador',
+      'Pago con tarjeta en vivo',
+      'Correos de pedido y de devolución con su diseño',
+      'Panel privado con acceso por Google, sin contraseñas',
+      'Ella sube cada prenda, sin pasar por mí'
+    ],
+    stack: ['Catálogo', 'Carrito', 'Pago con tarjeta', 'Panel propio'],
+    vistas: [
+      { tab: 'La web', tipo: 'real' },
+      { tab: 'Catálogo', tipo: 'tarjetas', head: 'Prendas con <em>tallas y color</em>', tarjetas: [['Capa Italia', 'Ropa'], ['Chaqueta Arabia', 'Ropa'], ['Top Elizabeth', 'Ropa']] },
+      { tab: 'Panel', tipo: 'filas', head: 'Lo lleva <em>ella</em>', filas: [['Subir prenda', 'Fotos, tallas, color'], ['Acceso', 'Con su Google'], ['Devolución', 'Desde el panel']] }
+    ]
+  },
+  {
+    slug: 'healthy-way',
+    num: '05',
     titulo: 'Healthy Way',
     sector: 'App móvil',
     tipo: 'App de pedidos',
